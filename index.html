@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Entregas — Store Goiás | Novembro 2026</title>
+  <meta name="description" content="Relatório Executivo de Entregas — Store Goiás | Novembro 2026. Preparado por Gênese Digital." />
+
+  <!-- Tipografia Executiva: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#07272D',
+              surface: '#0B343C',
+              surfaceHover: '#0F404A',
+              primary: '#00AE75',
+              primaryHover: '#00C484',
+              secondary: '#A1B388',
+            },
+          },
+          boxShadow: {
+            card: '0 10px 30px -12px rgba(2, 14, 17, 0.55)',
+            glow: '0 0 0 1px rgba(0, 174, 117, 0.28), 0 14px 32px -12px rgba(0, 174, 117, 0.25)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-main: #07272D;
+      --bg-surface: #0B343C;
+      --accent-primary: #00AE75;
+      --accent-secondary: #A1B388;
+      --text-main: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Números alinhados durante a animação de contagem */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Transição suave para cards expansíveis */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      opacity: 0;
+    }
+
+    .accordion-content.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .is-expanded .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Animação sutil de entrada dos cards filtrados */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-enter {
+      animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Barra de progresso do ciclo */
+    .progress-bar-fill {
+      width: 0%;
+      transition: width 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Ocultar scrollbar horizontal nos filtros no mobile mantendo rolagem fluida */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Redução de movimento para acessibilidade */
+    @media (prefers-reduced-motion: reduce) {
+      .accordion-content,
+      .accordion-chevron,
+      .progress-bar-fill,
+      .card-enter {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* ============================================================
+       CSS DE IMPRESSÃO (@media print) — PDF Limpo e Executivo
+       ============================================================ */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 12mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #07272D !important;
+        font-size: 11pt;
+      }
+
+      /* Ocultar elementos puramente interativos e decorativos */
+      .no-print,
+      .ambient-bg {
+        display: none !important;
+      }
+
+      /* Mostrar cabeçalho de impressão */
+      .print-only {
+        display: block !important;
+      }
+
+      /* Hero limpo em destaque escuro da marca no topo do PDF */
+      .print-hero {
+        background: #07272D !important;
+        color: #FFFFFF !important;
+        border-radius: 12px !important;
+        padding: 18px 22px !important;
+        margin-bottom: 16px !important;
+        border: 1px solid #07272D !important;
+      }
+
+      .print-hero h1,
+      .print-hero .hero-title {
+        color: #FFFFFF !important;
+      }
+
+      .print-hero .hero-subtitle,
+      .print-hero .hero-badge,
+      .print-hero .hero-signature {
+        color: #D7E2C8 !important;
+      }
+
+      /* Cards claros com acentos da marca para legibilidade impecável */
+      .print-card {
+        background: #F7FAF9 !important;
+        color: #07272D !important;
+        border: 1px solid #C6D5CC !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-card h2,
+      .print-card h3,
+      .print-card h4,
+      .print-card .text-white {
+        color: #07272D !important;
+      }
+
+      .print-card .text-brand-secondary,
+      .print-card .text-white\/80,
+      .print-card .text-white\/75,
+      .print-card .text-white\/70 {
+        color: #365257 !important;
+      }
+
+      .print-card .text-brand-primary {
+        color: #008B5E !important;
+      }
+
+      .print-section-title {
+        color: #07272D !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .print-section-subtitle {
+        color: #466166 !important;
+      }
+
+      /* Forçar todos os cards de entrega visíveis e expandidos no PDF */
+      .delivery-card {
+        display: block !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 10px !important;
+      }
+
+      .accordion-content {
+        display: block !important;
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+
+      .accordion-inner {
+        overflow: visible !important;
+      }
+
+      .accordion-chevron {
+        display: none !important;
+      }
+
+      /* Evitar quebras no meio de seções e blocos */
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .kpi-grid-print {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .timeline-grid-print {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .next-steps-grid-print {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .print-footer-note {
+        color: #466166 !important;
+        border-top: 1px solid #C6D5CC !important;
+        margin-top: 16px !important;
+        padding-top: 10px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-brand-bg text-white selection:bg-brand-primary/30 selection:text-white">
+  <!-- Luz ambiente decorativa (pointer-events-none garante que nunca bloqueie cliques no mobile) -->
+  <div class="ambient-bg pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div
+      class="absolute -top-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full opacity-20 blur-[110px]"
+      style="background: radial-gradient(circle, #00AE75 0%, rgba(7, 39, 45, 0) 70%);"
+    ></div>
+    <div
+      class="absolute bottom-0 right-0 h-[320px] w-[420px] rounded-full opacity-10 blur-[100px]"
+      style="background: radial-gradient(circle, #A1B388 0%, rgba(7, 39, 45, 0) 72%);"
+    ></div>
+  </div>
+
+  <!-- Container Principal -->
+  <div class="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+
+    <!-- ============================================================
+         1. CABEÇALHO / HERO EXECUTIVO
+         ============================================================ -->
+    <header class="print-hero relative overflow-hidden rounded-3xl border border-brand-secondary/20 bg-brand-surface/90 p-5 shadow-card backdrop-blur-sm sm:p-8 lg:p-10">
+      <!-- Detalhe geométrico sutil no canto (não interativo) -->
+      <div
+        class="ambient-bg pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-brand-primary/15 bg-brand-primary/5"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Barra superior do Hero: Badge + Botão Salvar em PDF -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <div
+          id="hero-badge"
+          class="hero-badge inline-flex items-center gap-2 rounded-full border border-brand-secondary/25 bg-brand-bg/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary sm:text-xs"
+        >
+          <span class="h-2 w-2 rounded-full bg-brand-primary shadow-[0_0_8px_#00AE75]"></span>
+          <span>RELATÓRIO DE ENTREGAS • NOVEMBRO 2026</span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-print-top"
+          class="no-print inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-brand-secondary/30 bg-brand-bg/70 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:border-brand-primary/60 hover:bg-brand-surfaceHover hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          aria-label="Salvar relatório em PDF"
+        >
+          <i data-lucide="file-down" class="h-4 w-4 text-brand-primary"></i>
+          <span>Salvar em PDF</span>
+        </button>
+      </div>
+
+      <!-- Bloco principal do Hero -->
+      <div class="relative z-10 mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <h1
+            id="hero-client"
+            class="hero-title text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
+          >
+            Store Goiás
+          </h1>
+          <p
+            id="hero-subtitle"
+            class="hero-subtitle mt-3 max-w-2xl text-sm leading-relaxed text-brand-secondary sm:text-base"
+          >
+            Período de atuação: 13/11/2026 a 30/11/2026 (18 dias de implantação)
+          </p>
+
+          <div class="hero-signature mt-4 inline-flex items-center gap-2 text-xs font-medium text-brand-secondary/90 sm:text-sm">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-primary">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+            </span>
+            <span id="hero-agency">Preparado por <strong class="font-semibold text-white">Gênese Digital</strong></span>
+          </div>
+        </div>
+
+        <!-- Cartão de Status do Ciclo -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl border border-brand-secondary/20 bg-brand-bg/75 p-4">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-brand-secondary" id="cycle-status-label">Ciclo de Implantação</span>
+              <span class="font-bold text-brand-primary tabular-nums" id="cycle-status-pct">100% concluído</span>
+            </div>
+            <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
+              <div
+                id="cycle-progress-bar"
+                class="progress-bar-fill h-full rounded-full bg-brand-primary"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
+              ></div>
+            </div>
+            <p class="mt-2.5 text-[11px] text-brand-secondary/90" id="cycle-status-caption">
+              Todas as frentes planejadas para o 1º ciclo foram entregues.
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mt-8 space-y-12 sm:mt-10 sm:space-y-14">
+
+      <!-- ============================================================
+           2. PAINEL DE INDICADORES (KPIs COM ANIMAÇÃO DE CONTAGEM)
+           ============================================================ -->
+      <section aria-labelledby="sec-kpis-title">
+        <div class="mb-4 flex items-end justify-between gap-4 sm:mb-5">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
+              Resumo Quantitativo
+            </p>
+            <h2 id="sec-kpis-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
+              Painel de Indicadores
+            </h2>
+          </div>
+          <span class="hidden text-xs font-medium text-brand-secondary sm:inline-block" id="kpi-period-pill">
+            13/11 a 30/11/2026
+          </span>
+        </div>
+
+        <!-- 2x2 no celular, 4 colunas no desktop -->
+        <div
+          id="kpi-grid"
+          class="kpi-grid-print grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4"
+        >
+          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
+        </div>
+      </section>
+
+      <!-- ============================================================
+           3. DETALHAMENTO INTERATIVO DAS ENTREGAS (COM FILTRO)
+           ============================================================ -->
+      <section aria-labelledby="sec-entregas-title">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
+              Escopo Executado
+            </p>
+            <h2 id="sec-entregas-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
+              Detalhamento das Entregas
+            </h2>
+            <p class="print-section-subtitle mt-1 text-sm text-brand-secondary">
+              Filtre por frente de trabalho e toque em cada card para expandir os detalhes.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="btn-toggle-all"
+            class="no-print inline-flex min-h-[38px] w-fit items-center gap-1.5 rounded-xl border border-brand-secondary/25 bg-brand-surface px-3.5 py-2 text-xs font-semibold text-brand-secondary transition-colors hover:border-brand-primary/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+          >
+            <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5 text-brand-primary"></i>
+            <span id="toggle-all-label">Expandir todos</span>
+          </button>
+        </div>
+
+        <!-- Botões de Filtro por Categoria -->
+        <div
+          id="filter-bar"
+          class="no-print no-scrollbar -mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          role="tablist"
+          aria-label="Filtrar entregas por categoria"
+        >
+          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
+        </div>
+
+        <!-- Contador sutil de resultados do filtro -->
+        <div class="no-print mt-3 flex items-center justify-between text-xs text-brand-secondary/90">
+          <span id="filter-status-text" aria-live="polite"></span>
+        </div>
+
+        <!-- Lista de Cards Expansíveis -->
+        <div
+          id="deliveries-grid"
+          class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2"
+        >
+          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
+        </div>
+      </section>
+
+      <!-- ============================================================
+           4. LINHA DO TEMPO DO CICLO & DESTAQUES
+           ============================================================ -->
+      <section aria-labelledby="sec-timeline-title" class="space-y-6">
+        <div class="print-avoid-break">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
+            Evolução do 1º Ciclo
+          </p>
+          <h2 id="sec-timeline-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Linha do Tempo & Destaques
+          </h2>
+        </div>
+
+        <!-- Linha do Tempo (Vertical no Mobile / Horizontal no Desktop) -->
+        <div class="print-card print-avoid-break rounded-3xl border border-brand-secondary/20 bg-brand-surface p-5 shadow-card sm:p-7">
+          <div class="mb-5 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold uppercase tracking-[0.1em] text-brand-secondary">
+              Marcos de Novembro
+            </h3>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-primary/15 px-3 py-1 text-xs font-semibold text-brand-primary">
+              <i data-lucide="calendar-check-2" class="h-3.5 w-3.5"></i>
+              <span id="timeline-duration-badge">18 dias</span>
+            </span>
+          </div>
+
+          <div class="relative">
+            <!-- Linha conectora horizontal (desktop) -->
+            <div
+              class="pointer-events-none absolute left-6 right-6 top-5 hidden h-0.5 bg-gradient-to-r from-brand-primary via-brand-primary/60 to-brand-primary/30 lg:block"
+              aria-hidden="true"
+            ></div>
+
+            <ol
+              id="timeline-list"
+              class="timeline-grid-print relative grid grid-cols-1 gap-5 lg:grid-cols-4 lg:gap-4"
+            >
+              <!-- Renderizado dinamicamente via RELATORIO_DATA -->
+            </ol>
+          </div>
+        </div>
+
+        <!-- Bloco Destaques de Novembro -->
+        <div class="print-card print-avoid-break rounded-3xl border border-brand-secondary/20 bg-brand-surface p-5 shadow-card sm:p-7">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-primary/15 text-brand-primary">
+              <i data-lucide="award" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 id="highlights-title" class="text-lg font-bold text-white">
+                Destaques de Novembro
+              </h3>
+              <p class="text-xs text-brand-secondary sm:text-sm">
+                Principais ganhos estruturais consolidados neste primeiro ciclo
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="highlights-grid"
+            class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"
+          >
+            <!-- Renderizado dinamicamente via RELATORIO_DATA -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           5. PRÓXIMOS PASSOS (DEZEMBRO) + AÇÃO DO CLIENTE
+           ============================================================ -->
+      <section aria-labelledby="sec-next-title" class="space-y-6">
+        <div class="print-avoid-break">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
+            Direcionamento Estratégico
+          </p>
+          <h2 id="sec-next-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Próximos Passos — <span id="next-month-title" class="text-brand-primary">Dezembro</span>
+          </h2>
+          <p id="next-steps-subtitle" class="print-section-subtitle mt-1 text-sm text-brand-secondary">
+            Com a base visual construída em novembro, o próximo mês foca em escala comercial e consistência editorial — tirando o foco da Black Week.
+          </p>
+        </div>
+
+        <!-- 3 Cartões de Próximos Passos -->
+        <div
+          id="next-steps-grid"
+          class="next-steps-grid-print grid grid-cols-1 gap-4 md:grid-cols-3"
+        >
+          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
+        </div>
+
+        <!-- Rodapé de Fechamento + Ação do Cliente -->
+        <div class="no-print relative overflow-hidden rounded-3xl border border-brand-primary/30 bg-gradient-to-br from-brand-surface via-brand-surface to-[#083A3B] p-6 shadow-glow sm:p-8">
+          <div
+            class="pointer-events-none absolute -bottom-16 -right-12 h-48 w-48 rounded-full bg-brand-primary/10 blur-2xl"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-xl">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-primary/15 px-3 py-1 text-xs font-semibold text-brand-primary">
+                <i data-lucide="rocket" class="h-3.5 w-3.5"></i>
+                Pronto para o próximo ciclo
+              </span>
+              <h3 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                Vamos alinhar as prioridades de Dezembro?
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
+                Confirme o recebimento deste relatório pelo WhatsApp para definirmos as ofertas de fim de ano e a agenda de visitas em loja.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+              <a
+                id="btn-whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-2xl bg-brand-primary px-5 py-3 text-center text-sm font-bold text-brand-bg shadow-lg shadow-brand-primary/20 transition-all hover:-translate-y-0.5 hover:bg-brand-primaryHover focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <i data-lucide="message-circle" class="h-4 w-4 shrink-0"></i>
+                <span>Alinhar Prioridades de Dezembro no WhatsApp</span>
+              </a>
+
+              <button
+                type="button"
+                id="btn-print-bottom"
+                class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-brand-secondary/60 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-all hover:border-brand-secondary hover:bg-brand-secondary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary"
+              >
+                <i data-lucide="printer" class="h-4 w-4 shrink-0 text-brand-secondary"></i>
+                <span>Baixar / Imprimir PDF</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Assinatura de Rodapé -->
+    <footer class="print-footer-note mt-12 border-t border-brand-secondary/15 pt-6 text-center sm:flex sm:items-center sm:justify-between sm:text-left">
+      <div class="flex items-center justify-center gap-2 text-xs text-brand-secondary sm:justify-start">
+        <span class="h-2 w-2 rounded-full bg-brand-primary"></span>
+        <span id="footer-left">Gênese Digital • Relatório Executivo de Entregas</span>
+      </div>
+      <p id="footer-right" class="mt-2 text-xs text-brand-secondary/80 sm:mt-0">
+        Store Goiás • Novembro 2026
+      </p>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       CONFIGURAÇÃO E LÓGICA INTERATIVA
+       Edite apenas RELATORIO_DATA abaixo para atualizar nos próximos meses.
+       ====================================================================== -->
+  <script>
+    const RELATORIO_DATA = {
+      agencia: "Gênese Digital",
+      cliente: "Store Goiás",
+      mesReferencia: "Novembro 2026",
+      badgeTopo: "RELATÓRIO DE ENTREGAS • NOVEMBRO 2026",
+      periodoCurto: "13/11 a 30/11/2026",
+      subtituloPeriodo: "Período de atuação: 13/11/2026 a 30/11/2026 (18 dias de implantação)",
+      duracaoBadge: "18 dias",
+      cicloProgresso: {
+        percentual: 100,
+        label: "Ciclo de Implantação",
+        legenda: "Todas as frentes planejadas para o 1º ciclo foram entregues.",
+      },
+
+      // Número no formato DDI + DDD + Número (somente dígitos). Substitua pelo número oficial da Gênese Digital.
+      whatsapp: {
+        numero: "5562999999999",
+        mensagem:
+          "Olá, equipe Gênese Digital! Confirmo o recebimento do Relatório de Entregas de Novembro 2026 da Store Goiás. Vamos alinhar as prioridades de Dezembro?",
+      },
+
+      // Painel de Indicadores (KPIs)
+      kpis: [
+        {
+          id: "stories",
+          valor: 32,
+          prefixo: "",
+          sufixo: "",
+          titulo: "Stories Entregues",
+          descricao: "Movimentação diária e vitrine",
+          icone: "smartphone",
+        },
+        {
+          id: "reels",
+          valor: 1,
+          prefixo: "",
+          sufixo: "",
+          titulo: "Vídeo para Feed (Reels)",
+          descricao: "Captação, edição e finalização",
+          icone: "clapperboard",
+        },
+        {
+          id: "visitas",
+          valor: 2,
+          prefixo: "",
+          sufixo: "",
+          titulo: "Visitas Presenciais",
+          descricao: "2h cada • total de 4h em loja",
+          icone: "map-pin",
+        },
+        {
+          id: "fotos",
+          valor: 100,
+          prefixo: "",
+          sufixo: "%",
+          titulo: "Fotos de Produtos",
+          descricao: "Banco visual para catálogo e ofertas",
+          icone: "camera",
+        },
+      ],
+
+      // Categorias dos botões de filtro
+      categoriasFiltro: [
+        "Todas",
+        "Conteúdo Diário",
+        "Vídeo",
+        "Presencial",
+        "Fotografia",
+      ],
+
+      // Detalhamento das Entregas
+      entregas: [
+        {
+          id: "entrega-stories",
+          categoria: "Conteúdo Diário",
+          quantidade: "32 entregas",
+          titulo: "32 Stories Estratégicos",
+          icone: "layers",
+          resumo:
+            "Produção e entrega de sequências para movimentação diária, exposição de produtos e aproximação com a audiência.",
+          status: "Concluído",
+          detalhes: [
+            "Exposição estratégica de produtos em destaque, vitrine de loja e rotina comercial com foco na Black Week.",
+            "Sequências estruturadas para gerar proximidade, reconhecimento de marca e resposta direta.",
+          ],
+          impacto:
+            "Presença diária ativa e vitrine digital atualizada durante todo o período de implantação, mas com algumas ressalvas nos resultados devido à adaptação de nicho e a fatores externos, como o momento do clube, que influenciaram no resultado final do projeto.",
+        },
+        {
+          id: "entrega-reels",
+          categoria: "Vídeo",
+          quantidade: "1 vídeo",
+          titulo: "1 Vídeo para Feed (Reels)",
+          icone: "film",
+          resumo:
+            "Captação, edição e finalização de vídeo focado em alcance e dinamismo, a fim de divulgar melhor a Black Week.",
+          status: "Concluído",
+          detalhes: [
+            "Roteirização ágil e captação orientada para retenção nos primeiros segundos.",
+            "Edição dinâmica com ritmo editorial, tratamento visual e acabamento profissional.",
+            "Peça pensada para fortalecer o posicionamento da Store Goiás e ampliar o alcance orgânico.",
+          ],
+          impacto: "Ativo audiovisual de alto impacto no feed.",
+        },
+        {
+          id: "entrega-visitas",
+          categoria: "Presencial",
+          quantidade: "2 visitas • 4h",
+          titulo: "2 Visitas Técnicas Presenciais (4h totais)",
+          icone: "store",
+          resumo:
+            "Duas sessões presenciais de 2 horas cada em loja para direção, captação de cenas e alinhamento prático.",
+          status: "Concluído",
+          detalhes: [
+            "Duas imersões presenciais de 2 horas cada diretamente na unidade da Store Goiás.",
+            "Direção criativa em tempo real para captação de cenas, detalhes de produtos e bastidores.",
+            "Alinhamento prático com a equipe local para acelerar aprovações e próximos conteúdos.",
+          ],
+          impacto: "Material autêntico de loja e sintonia operacional entre agência e equipe interna.",
+        },
+        {
+          id: "entrega-fotos",
+          categoria: "Fotografia",
+          quantidade: "100% entregue",
+          titulo: "Sessão Fotográfica de Produtos",
+          icone: "image",
+          resumo:
+            "Produção de fotos profissionais dos produtos para atualização de vitrine das peças promocionais.",
+          status: "Concluído",
+          detalhes: [
+            "Fotografia com enquadramento limpo e foco em valorização estética dos produtos.",
+            "Seleção e tratamento para uso imediato em vitrine digital, catálogo e campanhas.",
+            "Construção de acervo visual proprietário reutilizável em criativos e ofertas futuras.",
+          ],
+          impacto: "Elevação imediata da percepção de valor da marca e agilidade para campanhas comerciais.",
+        },
+      ],
+
+      // Linha do Tempo do Ciclo
+      linhaDoTempo: [
+        {
+          etapa: "01",
+          data: "13/11",
+          titulo: "Início da parceria e implantação",
+          descricao: "Kickoff, diagnóstico visual e ativação imediata da rotina de entregas.",
+        },
+        {
+          etapa: "02",
+          data: "Em Loja",
+          titulo: "Captações presenciais em loja",
+          descricao: "2 visitas técnicas de 2 horas cada (total de 4h) para direção e gravações.",
+        },
+        {
+          etapa: "03",
+          data: "Ciclo Ativo",
+          titulo: "Produção contínua",
+          descricao: "Entrega de 32 stories estratégicos, 1 Reels para o feed e fotos de produtos.",
+        },
+        {
+          etapa: "04",
+          data: "30/11",
+          titulo: "Fechamento do 1º ciclo",
+          descricao: "Implantação concluída e base visual proprietária pronta para escalar em dezembro.",
+        },
+      ],
+
+      // Destaques de Novembro
+      destaquesTitulo: "Destaques de Novembro",
+      destaques: [
+        {
+          icone: "zap",
+          titulo: "Adaptação na implantação",
+          descricao:
+            "Em 18 dias de operação, estruturamos as partes visuais, executamos duas visitas presenciais e colocamos o conteúdo no ar sem fricção.",
+        },
+        {
+          icone: "folder-check",
+          titulo: "Banco próprio de imagens",
+          descricao:
+            "A sessão fotográfica consolidou um acervo visual profissional pronto para catálogo, ofertas comerciais e campanhas de fim de ano.",
+        },
+      ],
+
+      // Próximos Passos (Dezembro)
+      proximosPassos: {
+        mes: "Dezembro",
+        subtitulo:
+          "Com a base visual construída em novembro, o próximo mês foca em escala comercial e consistência editorial — tirando o foco da Black Week.",
+        itens: [
+          {
+            numero: "01",
+            icone: "calendar-days",
+            titulo: "Mês completo de calendário editorial",
+            descricao:
+              "Com a operação já implantada, dezembro contará com planejamento integral, ampliando consistência entre Feed, Reels e Stories.",
+          },
+          {
+            numero: "02",
+            icone: "gift",
+            titulo: "Sazonalidade de fim de ano",
+            descricao:
+              "Aproveitamento estratégico das datas comerciais de dezembro com peças focadas em desejo, ofertas e conversão usando o novo banco visual.",
+          },
+          {
+            numero: "03",
+            icone: "users",
+            titulo: "Cadência de visitas presenciais",
+            descricao:
+              "Manutenção das sessões técnicas em loja para renovar captações de novidades, campanhas sazonais e fortalecer o alinhamento comercial.",
+          },
+        ],
+      },
+    };
+
+    // ======================================================================
+    // UTILITÁRIOS SEGUROS (localStorage protegido por try/catch)
+    // ======================================================================
+    const STORAGE_KEY = "genese_relatorio_store_goias_nov_2026_v1";
+
+    function safeStorageGet(key) {
+      try {
+        return window.localStorage ? window.localStorage.getItem(key) : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, value) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, value);
+        }
+      } catch (err) {
+        // Ignora falhas de privacidade / iframe sandbox silenciosamente
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Estado da interface
+    const uiState = {
+      activeCategory: "Todas",
+      expandedIds: new Set(),
+    };
+
+    // ======================================================================
+    // RENDERIZAÇÃO DO HERO E RODAPÉ
+    // ======================================================================
+    function hydrateStaticSections() {
+      document.title = `Relatório de Entregas — ${RELATORIO_DATA.cliente} | ${RELATORIO_DATA.mesReferencia}`;
+
+      const badgeSpan = document.querySelector("#hero-badge span:last-child");
+      if (badgeSpan) badgeSpan.textContent = RELATORIO_DATA.badgeTopo;
+
+      const clientEl = document.getElementById("hero-client");
+      if (clientEl) clientEl.textContent = RELATORIO_DATA.cliente;
+
+      const subtitleEl = document.getElementById("hero-subtitle");
+      if (subtitleEl) subtitleEl.textContent = RELATORIO_DATA.subtituloPeriodo;
+
+      const agencyEl = document.getElementById("hero-agency");
+      if (agencyEl) {
+        agencyEl.innerHTML = `Preparado por <strong class="font-semibold text-white">${escapeHtml(
+          RELATORIO_DATA.agencia
+        )}</strong>`;
+      }
+
+      const cycleLabel = document.getElementById("cycle-status-label");
+      const cyclePct = document.getElementById("cycle-status-pct");
+      const cycleCaption = document.getElementById("cycle-status-caption");
+      const progressBar = document.getElementById("cycle-progress-bar");
+
+      if (cycleLabel) cycleLabel.textContent = RELATORIO_DATA.cicloProgresso.label;
+      if (cyclePct) cyclePct.textContent = `${RELATORIO_DATA.cicloProgresso.percentual}% concluído`;
+      if (cycleCaption) cycleCaption.textContent = RELATORIO_DATA.cicloProgresso.legenda;
+      if (progressBar) {
+        progressBar.setAttribute("aria-valuenow", String(RELATORIO_DATA.cicloProgresso.percentual));
+        requestAnimationFrame(() => {
+          progressBar.style.width = `${RELATORIO_DATA.cicloProgresso.percentual}%`;
+        });
+      }
+
+      const periodPill = document.getElementById("kpi-period-pill");
+      if (periodPill) periodPill.textContent = RELATORIO_DATA.periodoCurto;
+
+      const durationBadge = document.getElementById("timeline-duration-badge");
+      if (durationBadge) durationBadge.textContent = RELATORIO_DATA.duracaoBadge;
+
+      const highlightsTitle = document.getElementById("highlights-title");
+      if (highlightsTitle) highlightsTitle.textContent = RELATORIO_DATA.destaquesTitulo;
+
+      const nextMonthTitle = document.getElementById("next-month-title");
+      if (nextMonthTitle) nextMonthTitle.textContent = RELATORIO_DATA.proximosPassos.mes;
+
+      const nextStepsSubtitle = document.getElementById("next-steps-subtitle");
+      if (nextStepsSubtitle && RELATORIO_DATA.proximosPassos.subtitulo) {
+        nextStepsSubtitle.textContent = RELATORIO_DATA.proximosPassos.subtitulo;
+      }
+
+      // WhatsApp CTA
+      const whatsappBtn = document.getElementById("btn-whatsapp");
+      if (whatsappBtn) {
+        const cleanNumber = String(RELATORIO_DATA.whatsapp.numero).replace(/\D/g, "");
+        const encodedText = encodeURIComponent(RELATORIO_DATA.whatsapp.mensagem);
+        whatsappBtn.href = `https://wa.me/${cleanNumber}?text=${encodedText}`;
+      }
+
+      const footerLeft = document.getElementById("footer-left");
+      const footerRight = document.getElementById("footer-right");
+      if (footerLeft) footerLeft.textContent = `${RELATORIO_DATA.agencia} • Relatório Executivo de Entregas`;
+      if (footerRight) footerRight.textContent = `${RELATORIO_DATA.cliente} • ${RELATORIO_DATA.mesReferencia}`;
+    }
+
+    // ======================================================================
+    // 2. PAINEL DE INDICADORES (KPIs) + ANIMAÇÃO DE CONTAGEM
+    // ======================================================================
+    function renderKpis() {
+      const grid = document.getElementById("kpi-grid");
+      if (!grid) return;
+
+      grid.innerHTML = RELATORIO_DATA.kpis
+        .map(
+          (kpi) => `
+          <article class="print-card group relative flex flex-col justify-between rounded-2xl border border-brand-secondary/20 bg-brand-surface p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/45 hover:bg-brand-surfaceHover sm:p-5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary transition-colors group-hover:bg-brand-primary/20">
+                <i data-lucide="${escapeHtml(kpi.icone)}" class="h-5 w-5"></i>
+              </div>
+              <span class="rounded-full bg-brand-bg/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-secondary">
+                Entregue
+              </span>
+            </div>
+
+            <div class="mt-4 sm:mt-5">
+              <div
+                class="kpi-counter tabular-nums text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl"
+                data-target="${Number(kpi.valor)}"
+                data-prefix="${escapeHtml(kpi.prefixo || "")}"
+                data-suffix="${escapeHtml(kpi.sufixo || "")}"
+              >
+                ${escapeHtml(kpi.prefixo || "")}0${escapeHtml(kpi.sufixo || "")}
+              </div>
+              <h3 class="mt-1.5 text-sm font-bold leading-snug text-white sm:text-base">
+                ${escapeHtml(kpi.titulo)}
+              </h3>
+              <p class="mt-1 text-xs leading-relaxed text-brand-secondary">
+                ${escapeHtml(kpi.descricao)}
+              </p>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function animateKpiCounters() {
+      const counters = document.querySelectorAll(".kpi-counter");
+      const reduceMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      counters.forEach((el, index) => {
+        const target = Number(el.dataset.target) || 0;
+        const prefix = el.dataset.prefix || "";
+        const suffix = el.dataset.suffix || "";
+
+        if (reduceMotion) {
+          el.textContent = `${prefix}${target}${suffix}`;
+          return;
+        }
+
+        const duration = target <= 5 ? 650 : 1150;
+        const startDelay = index * 90;
+        let startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+
+          if (elapsed < startDelay) {
+            requestAnimationFrame(step);
+            return;
+          }
+
+          const progress = Math.min((elapsed - startDelay) / duration, 1);
+          // Ease-out cubic para desaceleração elegante no número final
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentValue = Math.round(eased * target);
+          el.textContent = `${prefix}${currentValue}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = `${prefix}${target}${suffix}`;
+          }
+        }
+
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ======================================================================
+    // 3. FILTRO E CARDS EXPANSÍVEIS DAS ENTREGAS
+    // ======================================================================
+    function renderFilters() {
+      const bar = document.getElementById("filter-bar");
+      if (!bar) return;
+
+      bar.innerHTML = RELATORIO_DATA.categoriasFiltro
+        .map((cat) => {
+          const isActive = uiState.activeCategory === cat;
+          const count =
+            cat === "Todas"
+              ? RELATORIO_DATA.entregas.length
+              : RELATORIO_DATA.entregas.filter((item) => item.categoria === cat).length;
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive ? "true" : "false"}"
+              data-category="${escapeHtml(cat)}"
+              class="filter-btn inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-sm ${
+                isActive
+                  ? "border-brand-primary bg-brand-primary text-brand-bg shadow-md shadow-brand-primary/20"
+                  : "border-brand-secondary/25 bg-brand-surface text-brand-secondary hover:border-brand-primary/50 hover:text-white"
+              }"
+            >
+              <span>${escapeHtml(cat)}</span>
+              <span class="rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
+                isActive ? "bg-brand-bg/20 text-brand-bg" : "bg-brand-bg/60 text-brand-secondary"
+              }">${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      bar.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.activeCategory = btn.dataset.category || "Todas";
+          safeStorageSet(STORAGE_KEY, JSON.stringify({ activeCategory: uiState.activeCategory }));
+          renderFilters();
+          renderDeliveries();
+        });
+      });
+    }
+
+    function updateToggleAllButton(visibleItems) {
+      const label = document.getElementById("toggle-all-label");
+      if (!label) return;
+      const allExpanded =
+        visibleItems.length > 0 && visibleItems.every((item) => uiState.expandedIds.has(item.id));
+      label.textContent = allExpanded ? "Recolher todos" : "Expandir todos";
+    }
+
+    function renderDeliveries() {
+      const grid = document.getElementById("deliveries-grid");
+      const statusText = document.getElementById("filter-status-text");
+      if (!grid) return;
+
+      const filtered =
+        uiState.activeCategory === "Todas"
+          ? RELATORIO_DATA.entregas
+          : RELATORIO_DATA.entregas.filter((item) => item.categoria === uiState.activeCategory);
+
+      if (statusText) {
+        const plural = filtered.length === 1 ? "entrega exibida" : "entregas exibidas";
+        const filtroLabel =
+          uiState.activeCategory === "Todas"
+            ? "em todas as categorias"
+            : `na categoria "${uiState.activeCategory}"`;
+        statusText.textContent = `${filtered.length} ${plural} ${filtroLabel}.`;
+      }
+
+      updateToggleAllButton(filtered);
+
+      grid.innerHTML = filtered
+        .map((item, idx) => {
+          const isExpanded = uiState.expandedIds.has(item.id);
+          const panelId = `panel-${item.id}`;
+
+          return `
+            <article
+              class="delivery-card print-card card-enter rounded-2xl border border-brand-secondary/20 bg-brand-surface shadow-card transition-all duration-200 hover:border-brand-primary/45 ${
+                isExpanded ? "is-expanded border-brand-primary/40" : ""
+              }"
+              style="animation-delay: ${idx * 45}ms;"
+              data-card-id="${escapeHtml(item.id)}"
+            >
+              <button
+                type="button"
+                class="delivery-toggle flex w-full flex-col gap-3.5 p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary"
+                aria-expanded="${isExpanded ? "true" : "false"}"
+                aria-controls="${escapeHtml(panelId)}"
+              >
+                <div class="flex w-full items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary">
+                      <i data-lucide="${escapeHtml(item.icone)}" class="h-5 w-5"></i>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="rounded-full border border-brand-secondary/25 bg-brand-bg/70 px-2.5 py-0.5 text-[11px] font-semibold text-brand-secondary">
+                        ${escapeHtml(item.categoria)}
+                      </span>
+                      <span class="inline-flex items-center gap-1 rounded-full bg-brand-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand-primary">
+                        <i data-lucide="check-circle-2" class="h-3 w-3"></i>
+                        ${escapeHtml(item.quantidade)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <span
+                    class="accordion-chevron no-print mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-secondary/20 bg-brand-bg/60 text-brand-secondary"
+                    aria-hidden="true"
+                  >
+                    <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="text-base font-bold leading-snug text-white sm:text-lg">
+                    ${escapeHtml(item.titulo)}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
+                    ${escapeHtml(item.resumo)}
+                  </p>
+                </div>
+
+                <div class="no-print flex items-center gap-1.5 text-xs font-semibold text-brand-primary">
+                  <span class="toggle-hint">${isExpanded ? "Ocultar detalhes" : "Ver detalhes da entrega"}</span>
+                </div>
+              </button>
+
+              <!-- Conteúdo Expansível -->
+              <div
+                id="${escapeHtml(panelId)}"
+                class="accordion-content ${isExpanded ? "is-open" : ""}"
+              >
+                <div class="accordion-inner">
+                  <div class="border-t border-brand-secondary/15 px-5 pb-5 pt-4">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-secondary">
+                      O que foi executado
+                    </p>
+                    <ul class="mt-2.5 space-y-2">
+                      ${item.detalhes
+                        .map(
+                          (detalhe) => `
+                          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-white/90">
+                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary"></span>
+                            <span>${escapeHtml(detalhe)}</span>
+                          </li>
+                        `
+                        )
+                        .join("")}
+                    </ul>
+
+                    <div class="mt-4 rounded-xl border border-brand-primary/20 bg-brand-bg/60 p-3.5">
+                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary">
+                        Resultado Prático
+                      </p>
+                      <p class="mt-1 text-xs leading-relaxed text-brand-secondary sm:text-sm">
+                        ${escapeHtml(item.impacto)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Eventos de expansão por card
+      grid.querySelectorAll(".delivery-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".delivery-card");
+          if (!card) return;
+          const id = card.dataset.cardId;
+          const panel = card.querySelector(".accordion-content");
+          const hint = card.querySelector(".toggle-hint");
+
+          const willExpand = !uiState.expandedIds.has(id);
+          if (willExpand) {
+            uiState.expandedIds.add(id);
+          } else {
+            uiState.expandedIds.delete(id);
+          }
+
+          card.classList.toggle("is-expanded", willExpand);
+          card.classList.toggle("border-brand-primary/40", willExpand);
+          btn.setAttribute("aria-expanded", willExpand ? "true" : "false");
+          if (panel) panel.classList.toggle("is-open", willExpand);
+          if (hint) hint.textContent = willExpand ? "Ocultar detalhes" : "Ver detalhes da entrega";
+
+          const currentVisible =
+            uiState.activeCategory === "Todas"
+              ? RELATORIO_DATA.entregas
+              : RELATORIO_DATA.entregas.filter((item) => item.categoria === uiState.activeCategory);
+          updateToggleAllButton(currentVisible);
+        });
+      });
+
+      refreshLucideIcons();
+    }
+
+    // ======================================================================
+    // 4. LINHA DO TEMPO & DESTAQUES DE NOVEMBRO
+    // ======================================================================
+    function renderTimelineAndHighlights() {
+      const timelineList = document.getElementById("timeline-list");
+      if (timelineList) {
+        timelineList.innerHTML = RELATORIO_DATA.linhaDoTempo
+          .map(
+            (step, index) => `
+            <li class="relative flex gap-4 lg:flex-col lg:gap-3">
+              <!-- Linha conectora vertical no mobile -->
+              ${
+                index < RELATORIO_DATA.linhaDoTempo.length - 1
+                  ? `<span class="pointer-events-none absolute left-5 top-11 bottom-[-20px] w-0.5 bg-brand-primary/30 lg:hidden" aria-hidden="true"></span>`
+                  : ""
+              }
+              <div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-primary bg-brand-bg text-xs font-extrabold text-brand-primary shadow-sm">
+                ${escapeHtml(step.etapa)}
+              </div>
+
+              <div class="flex-1 rounded-2xl border border-brand-secondary/15 bg-brand-bg/50 p-4">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-brand-primary">
+                  ${escapeHtml(step.data)}
+                </span>
+                <h4 class="mt-1 text-sm font-bold text-white">
+                  ${escapeHtml(step.titulo)}
+                </h4>
+                <p class="mt-1.5 text-xs leading-relaxed text-brand-secondary">
+                  ${escapeHtml(step.descricao)}
+                </p>
+              </div>
+            </li>
+          `
+          )
+          .join("");
+      }
+
+      const highlightsGrid = document.getElementById("highlights-grid");
+      if (highlightsGrid) {
+        highlightsGrid.classList.remove("md:grid-cols-2", "md:grid-cols-3");
+        highlightsGrid.classList.add(
+          RELATORIO_DATA.destaques.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+        );
+        highlightsGrid.innerHTML = RELATORIO_DATA.destaques
+          .map(
+            (item) => `
+            <div class="rounded-2xl border border-brand-secondary/15 bg-brand-bg/55 p-4 transition-colors hover:border-brand-primary/35">
+              <div class="flex items-center gap-2.5">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-primary">
+                  <i data-lucide="${escapeHtml(item.icone)}" class="h-4 w-4"></i>
+                </div>
+                <h4 class="text-sm font-bold text-white">${escapeHtml(item.titulo)}</h4>
+              </div>
+              <p class="mt-2.5 text-xs leading-relaxed text-brand-secondary sm:text-sm">
+                ${escapeHtml(item.descricao)}
+              </p>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
+    // ======================================================================
+    // 5. PRÓXIMOS PASSOS (DEZEMBRO)
+    // ======================================================================
+    function renderNextSteps() {
+      const grid = document.getElementById("next-steps-grid");
+      if (!grid) return;
+
+      grid.innerHTML = RELATORIO_DATA.proximosPassos.itens
+        .map(
+          (step) => `
+          <article class="print-card flex flex-col justify-between rounded-2xl border border-brand-secondary/20 bg-brand-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/45">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary">
+                  <i data-lucide="${escapeHtml(step.icone)}" class="h-5 w-5"></i>
+                </div>
+                <span class="text-xs font-extrabold tracking-widest text-brand-secondary/60">
+                  PASSO ${escapeHtml(step.numero)}
+                </span>
+              </div>
+              <h3 class="mt-4 text-base font-bold text-white">
+                ${escapeHtml(step.titulo)}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
+                ${escapeHtml(step.descricao)}
+              </p>
+            </div>
+            <div class="mt-4 h-1 w-12 rounded-full bg-brand-primary/70"></div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    // ======================================================================
+    // INICIALIZAÇÃO E EVENTOS GLOBAIS
+    // ======================================================================
+    function refreshLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function bindGlobalActions() {
+      const printTop = document.getElementById("btn-print-top");
+      const printBottom = document.getElementById("btn-print-bottom");
+      const handlePrint = () => window.print();
+
+      if (printTop) printTop.addEventListener("click", handlePrint);
+      if (printBottom) printBottom.addEventListener("click", handlePrint);
+
+      const toggleAllBtn = document.getElementById("btn-toggle-all");
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", () => {
+          const visible =
+            uiState.activeCategory === "Todas"
+              ? RELATORIO_DATA.entregas
+              : RELATORIO_DATA.entregas.filter((item) => item.categoria === uiState.activeCategory);
+
+          const allExpanded =
+            visible.length > 0 && visible.every((item) => uiState.expandedIds.has(item.id));
+
+          visible.forEach((item) => {
+            if (allExpanded) {
+              uiState.expandedIds.delete(item.id);
+            } else {
+              uiState.expandedIds.add(item.id);
+            }
+          });
+
+          renderDeliveries();
+        });
+      }
+    }
+
+    function initApp() {
+      // Restaura último filtro salvo apenas se válido (com proteção try/catch)
+      const savedRaw = safeStorageGet(STORAGE_KEY);
+      if (savedRaw) {
+        try {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && RELATORIO_DATA.categoriasFiltro.includes(parsed.activeCategory)) {
+            uiState.activeCategory = parsed.activeCategory;
+          }
+        } catch (err) {
+          // Ignora JSON inválido
+        }
+      }
+
+      hydrateStaticSections();
+      renderKpis();
+      renderFilters();
+      renderDeliveries();
+      renderTimelineAndHighlights();
+      renderNextSteps();
+      bindGlobalActions();
+      refreshLucideIcons();
+      animateKpiCounters();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
