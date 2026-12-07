@@ -1,0 +1,7 @@
+# Mantém originais em alta resolução (4K/8K) apenas localmente;
+# o site publicado usa as versões otimizadas em pecas-web/
+pecas/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

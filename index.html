@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Relatório de Entregas — Store Goiás | Novembro 2026</title>
-  <meta name="description" content="Relatório Executivo de Entregas — Store Goiás | Novembro 2026. Preparado por Gênese Digital." />
+  <meta name="description" content="Relatório Editorial de Entregas — Store Goiás | Novembro 2026. Assinado por Gênese Digital." />
 
-  <!-- Tipografia Executiva: Plus Jakarta Sans -->
+  <!-- Tipografia Editorial: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -22,17 +22,18 @@
           },
           colors: {
             brand: {
-              bg: '#07272D',
-              surface: '#0B343C',
-              surfaceHover: '#0F404A',
+              bg: '#F4F7F6',
+              ink: '#07272D',
+              inkSoft: '#456166',
               primary: '#00AE75',
-              primaryHover: '#00C484',
-              secondary: '#A1B388',
+              primaryDark: '#008E5F',
+              sage: '#A1B388',
             },
           },
           boxShadow: {
-            card: '0 10px 30px -12px rgba(2, 14, 17, 0.55)',
-            glow: '0 0 0 1px rgba(0, 174, 117, 0.28), 0 14px 32px -12px rgba(0, 174, 117, 0.25)',
+            editorial: '0 20px 50px -22px rgba(7, 39, 45, 0.12)',
+            cardHover: '0 24px 55px -20px rgba(7, 39, 45, 0.16)',
+            glass: '0 12px 32px -12px rgba(7, 39, 45, 0.14)',
           },
         },
       },
@@ -44,63 +45,87 @@
 
   <style>
     :root {
-      --bg-main: #07272D;
-      --bg-surface: #0B343C;
-      --accent-primary: #00AE75;
-      --accent-secondary: #A1B388;
-      --text-main: #FFFFFF;
+      --bg-page: #F4F7F6;
+      --ink-main: #07272D;
+      --ink-muted: #456166;
+      --accent-emerald: #00AE75;
+      --accent-sage: #A1B388;
+      --surface-white: #FFFFFF;
     }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-main);
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--ink-main);
     }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--ink-main);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    /* Números alinhados durante a animação de contagem */
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Transição suave para cards expansíveis */
-    .accordion-content {
+    /* Glassmorphism refinado */
+    .glass-surface {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+    }
+
+    /* Transição suave para detalhes nos cards de entrega */
+    .card-accordion {
       display: grid;
       grid-template-rows: 0fr;
       transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
       opacity: 0;
     }
 
-    .accordion-content.is-open {
+    .card-accordion.is-open {
       grid-template-rows: 1fr;
       opacity: 1;
     }
 
-    .accordion-inner {
+    .card-accordion-inner {
       overflow: hidden;
     }
 
-    .accordion-chevron {
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    /* Masonry responsivo do Moodboard */
+    .moodboard-masonry {
+      column-count: 1;
+      column-gap: 1.25rem;
     }
 
-    .is-expanded .accordion-chevron {
-      transform: rotate(180deg);
+    @media (min-width: 640px) {
+      .moodboard-masonry {
+        column-count: 2;
+      }
     }
 
-    /* Animação sutil de entrada dos cards filtrados */
-    @keyframes fadeSlideUp {
+    @media (min-width: 1024px) {
+      .moodboard-masonry {
+        column-count: 3;
+      }
+    }
+
+    .moodboard-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Animação sutil ao filtrar */
+    @keyframes riseIn {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(10px);
       }
       to {
         opacity: 1;
@@ -108,17 +133,11 @@
       }
     }
 
-    .card-enter {
-      animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    .animate-rise {
+      animation: riseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Barra de progresso do ciclo */
-    .progress-bar-fill {
-      width: 0%;
-      transition: width 1100ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Ocultar scrollbar horizontal nos filtros no mobile mantendo rolagem fluida */
+    /* Ocultar scrollbar horizontal em filtros no mobile */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -127,24 +146,28 @@
       scrollbar-width: none;
     }
 
-    /* Redução de movimento para acessibilidade */
+    /* Lightbox */
+    .lightbox-backdrop {
+      background: rgba(7, 39, 45, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .accordion-content,
-      .accordion-chevron,
-      .progress-bar-fill,
-      .card-enter {
+      .card-accordion,
+      .animate-rise {
         transition: none !important;
         animation: none !important;
       }
     }
 
     /* ============================================================
-       CSS DE IMPRESSÃO (@media print) — PDF Limpo e Executivo
+       IMPRESSÃO / EXPORTAÇÃO PDF (@media print)
        ============================================================ */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 14mm 12mm;
+        margin: 12mm 11mm;
       }
 
       * {
@@ -155,673 +178,725 @@
       html, body {
         background: #FFFFFF !important;
         color: #07272D !important;
-        font-size: 11pt;
+        font-size: 10.5pt;
       }
 
-      /* Ocultar elementos puramente interativos e decorativos */
       .no-print,
-      .ambient-bg {
+      .ambient-halo,
+      #lightbox-modal {
         display: none !important;
       }
 
-      /* Mostrar cabeçalho de impressão */
-      .print-only {
-        display: block !important;
+      header.site-nav {
+        position: static !important;
+        background: #FFFFFF !important;
+        border-bottom: 1px solid #D8E2DC !important;
       }
 
-      /* Hero limpo em destaque escuro da marca no topo do PDF */
-      .print-hero {
-        background: #07272D !important;
-        color: #FFFFFF !important;
-        border-radius: 12px !important;
-        padding: 18px 22px !important;
-        margin-bottom: 16px !important;
-        border: 1px solid #07272D !important;
-      }
-
-      .print-hero h1,
-      .print-hero .hero-title {
-        color: #FFFFFF !important;
-      }
-
-      .print-hero .hero-subtitle,
-      .print-hero .hero-badge,
-      .print-hero .hero-signature {
-        color: #D7E2C8 !important;
-      }
-
-      /* Cards claros com acentos da marca para legibilidade impecável */
-      .print-card {
-        background: #F7FAF9 !important;
-        color: #07272D !important;
-        border: 1px solid #C6D5CC !important;
-        box-shadow: none !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .print-card h2,
-      .print-card h3,
-      .print-card h4,
-      .print-card .text-white {
-        color: #07272D !important;
-      }
-
-      .print-card .text-brand-secondary,
-      .print-card .text-white\/80,
-      .print-card .text-white\/75,
-      .print-card .text-white\/70 {
-        color: #365257 !important;
-      }
-
-      .print-card .text-brand-primary {
-        color: #008B5E !important;
-      }
-
-      .print-section-title {
-        color: #07272D !important;
-        break-after: avoid !important;
-        page-break-after: avoid !important;
-      }
-
-      .print-section-subtitle {
-        color: #466166 !important;
-      }
-
-      /* Forçar todos os cards de entrega visíveis e expandidos no PDF */
-      .delivery-card {
-        display: block !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        margin-bottom: 10px !important;
-      }
-
-      .accordion-content {
-        display: block !important;
-        grid-template-rows: 1fr !important;
-        opacity: 1 !important;
-      }
-
-      .accordion-inner {
-        overflow: visible !important;
-      }
-
-      .accordion-chevron {
-        display: none !important;
-      }
-
-      /* Evitar quebras no meio de seções e blocos */
       .print-avoid-break {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
 
-      .kpi-grid-print {
+      .card-accordion {
+        display: block !important;
+        grid-template-rows: 1fr !important;
+        opacity: 1 !important;
+      }
+
+      .card-accordion-inner {
+        overflow: visible !important;
+      }
+
+      .metrics-print-grid {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
-        gap: 10px !important;
+        gap: 8px !important;
+        box-shadow: none !important;
+        border: 1px solid #D3DFD8 !important;
       }
 
-      .timeline-grid-print {
+      .deliveries-print-grid {
         display: grid !important;
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 10px !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
       }
 
-      .next-steps-grid-print {
-        display: grid !important;
-        grid-template-columns: repeat(3, 1fr) !important;
-        gap: 10px !important;
+      .moodboard-masonry {
+        column-count: 3 !important;
+        column-gap: 10px !important;
       }
 
-      .print-footer-note {
-        color: #466166 !important;
-        border-top: 1px solid #C6D5CC !important;
-        margin-top: 16px !important;
-        padding-top: 10px !important;
+      .moodboard-item {
+        margin-bottom: 10px !important;
+        box-shadow: none !important;
+        border: 1px solid #D8E2DC !important;
+      }
+
+      .cta-dark-banner {
+        background: #07272D !important;
+        color: #FFFFFF !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
     }
   </style>
 </head>
-<body class="min-h-screen bg-brand-bg text-white selection:bg-brand-primary/30 selection:text-white">
-  <!-- Luz ambiente decorativa (pointer-events-none garante que nunca bloqueie cliques no mobile) -->
-  <div class="ambient-bg pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+<body class="min-h-screen bg-brand-bg text-brand-ink selection:bg-brand-primary/20 selection:text-brand-ink">
+
+  <!-- Halos Editoriais Sutis (pointer-events-none garante zero bloqueio de toque no mobile) -->
+  <div class="ambient-halo pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
     <div
-      class="absolute -top-32 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full opacity-20 blur-[110px]"
-      style="background: radial-gradient(circle, #00AE75 0%, rgba(7, 39, 45, 0) 70%);"
+      class="absolute -left-24 -top-24 h-[480px] w-[480px] rounded-full blur-[110px]"
+      style="background: radial-gradient(circle, rgba(161, 179, 136, 0.28) 0%, rgba(244, 247, 246, 0) 70%);"
     ></div>
     <div
-      class="absolute bottom-0 right-0 h-[320px] w-[420px] rounded-full opacity-10 blur-[100px]"
-      style="background: radial-gradient(circle, #A1B388 0%, rgba(7, 39, 45, 0) 72%);"
+      class="absolute -right-24 top-16 h-[520px] w-[520px] rounded-full blur-[120px]"
+      style="background: radial-gradient(circle, rgba(0, 174, 117, 0.14) 0%, rgba(244, 247, 246, 0) 70%);"
+    ></div>
+    <div
+      class="absolute bottom-0 left-1/3 h-[420px] w-[620px] rounded-full blur-[120px]"
+      style="background: radial-gradient(circle, rgba(161, 179, 136, 0.18) 0%, rgba(244, 247, 246, 0) 72%);"
     ></div>
   </div>
 
-  <!-- Container Principal -->
-  <div class="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-5 sm:px-6 lg:px-8 lg:pt-8">
+  <!-- ============================================================
+       1. NAVBAR LIMPA NO TOPO
+       ============================================================ -->
+  <header class="site-nav sticky top-0 z-30 border-b border-brand-sage/25 bg-brand-bg/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
+      <!-- Esquerda: Marca -->
+      <a
+        href="#resumo"
+        class="inline-flex min-w-0 items-center gap-2 text-[13px] font-extrabold tracking-tight text-brand-ink sm:gap-2.5 sm:text-base"
+      >
+        <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-ink text-xs font-extrabold text-white shadow-sm sm:h-8 sm:w-8">
+          <span class="h-2 w-2 rounded-full bg-brand-primary sm:h-2.5 sm:w-2.5"></span>
+        </span>
+        <span id="nav-brand" class="truncate whitespace-nowrap">Store Goiás <span class="font-medium text-brand-sage">×</span> Gênese Digital</span>
+      </a>
+
+      <!-- Centro: Links rápidos -->
+      <nav aria-label="Navegação principal" class="no-print hidden items-center gap-1 rounded-full bg-white/75 p-1.5 shadow-sm ring-1 ring-brand-sage/25 md:flex">
+        <a href="#resumo" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
+          Resumo
+        </a>
+        <a href="#entregas" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
+          Entregas
+        </a>
+        <a href="#moodboard" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
+          Moodboard
+        </a>
+        <a href="#proximos-passos" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
+          Próximos Passos
+        </a>
+      </nav>
+
+      <!-- Direita: Botão Pílula Escuro Salvar PDF -->
+      <button
+        type="button"
+        id="btn-print-nav"
+        class="no-print group inline-flex min-h-[38px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-brand-ink pl-3.5 pr-1.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[#0B3942] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:min-h-[40px] sm:gap-2.5 sm:pl-4 sm:text-sm"
+        aria-label="Salvar relatório em PDF"
+      >
+        <span>Salvar PDF</span>
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary text-brand-ink transition-transform group-hover:translate-x-0.5">
+          <i data-lucide="arrow-down-to-line" class="h-3.5 w-3.5"></i>
+        </span>
+      </button>
+    </div>
+
+    <!-- Links rápidos compactos no mobile -->
+    <div class="no-print no-scrollbar flex items-center justify-between gap-1.5 overflow-x-auto border-t border-brand-sage/15 px-3 py-2 md:hidden">
+      <a href="#resumo" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Resumo</a>
+      <a href="#entregas" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Entregas</a>
+      <a href="#moodboard" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Moodboard</a>
+      <a href="#proximos-passos" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Próximos Passos</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pt-14">
 
     <!-- ============================================================
-         1. CABEÇALHO / HERO EXECUTIVO
+         2. HERO SPLIT (2 COLUNAS) + BARRA FLUTUANTE DE MÉTRICAS
          ============================================================ -->
-    <header class="print-hero relative overflow-hidden rounded-3xl border border-brand-secondary/20 bg-brand-surface/90 p-5 shadow-card backdrop-blur-sm sm:p-8 lg:p-10">
-      <!-- Detalhe geométrico sutil no canto (não interativo) -->
-      <div
-        class="ambient-bg pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-brand-primary/15 bg-brand-primary/5"
-        aria-hidden="true"
-      ></div>
+    <section id="resumo" aria-labelledby="hero-title" class="scroll-mt-24">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
 
-      <!-- Barra superior do Hero: Badge + Botão Salvar em PDF -->
-      <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
-        <div
-          id="hero-badge"
-          class="hero-badge inline-flex items-center gap-2 rounded-full border border-brand-secondary/25 bg-brand-bg/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary sm:text-xs"
-        >
-          <span class="h-2 w-2 rounded-full bg-brand-primary shadow-[0_0_8px_#00AE75]"></span>
-          <span>RELATÓRIO DE ENTREGAS • NOVEMBRO 2026</span>
-        </div>
+        <!-- Coluna Esquerda -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink shadow-sm ring-1 ring-brand-sage/35">
+            <span class="h-2 w-2 rounded-full bg-brand-primary"></span>
+            <span id="hero-eyebrow">RELATÓRIO MENSAL • 13/11 A 30/11/2026</span>
+          </div>
 
-        <button
-          type="button"
-          id="btn-print-top"
-          class="no-print inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-brand-secondary/30 bg-brand-bg/70 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:border-brand-primary/60 hover:bg-brand-surfaceHover hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-          aria-label="Salvar relatório em PDF"
-        >
-          <i data-lucide="file-down" class="h-4 w-4 text-brand-primary"></i>
-          <span>Salvar em PDF</span>
-        </button>
-      </div>
-
-      <!-- Bloco principal do Hero -->
-      <div class="relative z-10 mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8">
           <h1
-            id="hero-client"
-            class="hero-title text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl"
+            id="hero-title"
+            class="mt-5 text-4xl font-extrabold leading-[1.07] tracking-tight text-brand-ink sm:text-5xl lg:text-[54px]"
           >
-            Store Goiás
+            Presença Digital Mais Forte e <span class="text-brand-primary">Consistente.</span>
           </h1>
+
           <p
             id="hero-subtitle"
-            class="hero-subtitle mt-3 max-w-2xl text-sm leading-relaxed text-brand-secondary sm:text-base"
+            class="mt-5 max-w-xl text-base leading-relaxed text-brand-inkSoft sm:text-lg"
           >
-            Período de atuação: 13/11/2026 a 30/11/2026 (18 dias de implantação)
+            Resumo executivo do 1º ciclo de implantação da Store Goiás: 18 dias de trabalho em novembro unindo direção visual, visitas presenciais em loja e conteúdos estratégicos para a Black Week.
           </p>
 
-          <div class="hero-signature mt-4 inline-flex items-center gap-2 text-xs font-medium text-brand-secondary/90 sm:text-sm">
-            <span class="inline-flex h-6 w-6 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-primary">
-              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-            </span>
-            <span id="hero-agency">Preparado por <strong class="font-semibold text-white">Gênese Digital</strong></span>
-          </div>
-        </div>
-
-        <!-- Cartão de Status do Ciclo -->
-        <div class="lg:col-span-4">
-          <div class="rounded-2xl border border-brand-secondary/20 bg-brand-bg/75 p-4">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-medium text-brand-secondary" id="cycle-status-label">Ciclo de Implantação</span>
-              <span class="font-bold text-brand-primary tabular-nums" id="cycle-status-pct">100% concluído</span>
-            </div>
-            <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-white/10">
-              <div
-                id="cycle-progress-bar"
-                class="progress-bar-fill h-full rounded-full bg-brand-primary"
-                role="progressbar"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="100"
-              ></div>
-            </div>
-            <p class="mt-2.5 text-[11px] text-brand-secondary/90" id="cycle-status-caption">
-              Todas as frentes planejadas para o 1º ciclo foram entregues.
-            </p>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main class="mt-8 space-y-12 sm:mt-10 sm:space-y-14">
-
-      <!-- ============================================================
-           2. PAINEL DE INDICADORES (KPIs COM ANIMAÇÃO DE CONTAGEM)
-           ============================================================ -->
-      <section aria-labelledby="sec-kpis-title">
-        <div class="mb-4 flex items-end justify-between gap-4 sm:mb-5">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
-              Resumo Quantitativo
-            </p>
-            <h2 id="sec-kpis-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Painel de Indicadores
-            </h2>
-          </div>
-          <span class="hidden text-xs font-medium text-brand-secondary sm:inline-block" id="kpi-period-pill">
-            13/11 a 30/11/2026
-          </span>
-        </div>
-
-        <!-- 2x2 no celular, 4 colunas no desktop -->
-        <div
-          id="kpi-grid"
-          class="kpi-grid-print grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4"
-        >
-          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
-        </div>
-      </section>
-
-      <!-- ============================================================
-           3. DETALHAMENTO INTERATIVO DAS ENTREGAS (COM FILTRO)
-           ============================================================ -->
-      <section aria-labelledby="sec-entregas-title">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
-              Escopo Executado
-            </p>
-            <h2 id="sec-entregas-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Detalhamento das Entregas
-            </h2>
-            <p class="print-section-subtitle mt-1 text-sm text-brand-secondary">
-              Filtre por frente de trabalho e toque em cada card para expandir os detalhes.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            id="btn-toggle-all"
-            class="no-print inline-flex min-h-[38px] w-fit items-center gap-1.5 rounded-xl border border-brand-secondary/25 bg-brand-surface px-3.5 py-2 text-xs font-semibold text-brand-secondary transition-colors hover:border-brand-primary/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
-          >
-            <i data-lucide="chevrons-up-down" class="h-3.5 w-3.5 text-brand-primary"></i>
-            <span id="toggle-all-label">Expandir todos</span>
-          </button>
-        </div>
-
-        <!-- Botões de Filtro por Categoria -->
-        <div
-          id="filter-bar"
-          class="no-print no-scrollbar -mx-4 mt-5 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
-          role="tablist"
-          aria-label="Filtrar entregas por categoria"
-        >
-          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
-        </div>
-
-        <!-- Contador sutil de resultados do filtro -->
-        <div class="no-print mt-3 flex items-center justify-between text-xs text-brand-secondary/90">
-          <span id="filter-status-text" aria-live="polite"></span>
-        </div>
-
-        <!-- Lista de Cards Expansíveis -->
-        <div
-          id="deliveries-grid"
-          class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2"
-        >
-          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
-        </div>
-      </section>
-
-      <!-- ============================================================
-           4. LINHA DO TEMPO DO CICLO & DESTAQUES
-           ============================================================ -->
-      <section aria-labelledby="sec-timeline-title" class="space-y-6">
-        <div class="print-avoid-break">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
-            Evolução do 1º Ciclo
-          </p>
-          <h2 id="sec-timeline-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Linha do Tempo & Destaques
-          </h2>
-        </div>
-
-        <!-- Linha do Tempo (Vertical no Mobile / Horizontal no Desktop) -->
-        <div class="print-card print-avoid-break rounded-3xl border border-brand-secondary/20 bg-brand-surface p-5 shadow-card sm:p-7">
-          <div class="mb-5 flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold uppercase tracking-[0.1em] text-brand-secondary">
-              Marcos de Novembro
-            </h3>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-primary/15 px-3 py-1 text-xs font-semibold text-brand-primary">
-              <i data-lucide="calendar-check-2" class="h-3.5 w-3.5"></i>
-              <span id="timeline-duration-badge">18 dias</span>
-            </span>
-          </div>
-
-          <div class="relative">
-            <!-- Linha conectora horizontal (desktop) -->
-            <div
-              class="pointer-events-none absolute left-6 right-6 top-5 hidden h-0.5 bg-gradient-to-r from-brand-primary via-brand-primary/60 to-brand-primary/30 lg:block"
-              aria-hidden="true"
-            ></div>
-
-            <ol
-              id="timeline-list"
-              class="timeline-grid-print relative grid grid-cols-1 gap-5 lg:grid-cols-4 lg:gap-4"
+          <!-- Botões Pílula -->
+          <div class="no-print mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#moodboard"
+              class="group inline-flex min-h-[50px] items-center gap-3 rounded-full bg-brand-ink pl-6 pr-2 text-sm font-bold text-white shadow-editorial transition-all hover:-translate-y-0.5 hover:bg-[#0B3942] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
-              <!-- Renderizado dinamicamente via RELATORIO_DATA -->
-            </ol>
+              <span>Ver Moodboard das Peças</span>
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-primary text-brand-ink transition-transform group-hover:rotate-45">
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </span>
+            </a>
+
+            <a
+              href="#entregas"
+              class="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-brand-sage/45 bg-white/80 px-5 text-sm font-semibold text-brand-ink transition-all hover:border-brand-ink/40 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+            >
+              <span>Ver Entregas</span>
+              <i data-lucide="arrow-down" class="h-4 w-4 text-brand-primary"></i>
+            </a>
           </div>
         </div>
 
-        <!-- Bloco Destaques de Novembro -->
-        <div class="print-card print-avoid-break rounded-3xl border border-brand-secondary/20 bg-brand-surface p-5 shadow-card sm:p-7">
-          <div class="flex items-center gap-3">
-            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-primary/15 text-brand-primary">
-              <i data-lucide="award" class="h-5 w-5"></i>
-            </div>
-            <div>
-              <h3 id="highlights-title" class="text-lg font-bold text-white">
-                Destaques de Novembro
-              </h3>
-              <p class="text-xs text-brand-secondary sm:text-sm">
-                Principais ganhos estruturais consolidados neste primeiro ciclo
-              </p>
-            </div>
-          </div>
-
+        <!-- Coluna Direita: Composição Visual + 2 Mini Badges Flutuantes -->
+        <div class="relative lg:col-span-6">
+          <!-- Forma orgânica suave atrás da imagem -->
           <div
-            id="highlights-grid"
-            class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2"
-          >
-            <!-- Renderizado dinamicamente via RELATORIO_DATA -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-           5. PRÓXIMOS PASSOS (DEZEMBRO) + AÇÃO DO CLIENTE
-           ============================================================ -->
-      <section aria-labelledby="sec-next-title" class="space-y-6">
-        <div class="print-avoid-break">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-secondary">
-            Direcionamento Estratégico
-          </p>
-          <h2 id="sec-next-title" class="print-section-title mt-1 text-xl font-bold tracking-tight text-white sm:text-2xl">
-            Próximos Passos — <span id="next-month-title" class="text-brand-primary">Dezembro</span>
-          </h2>
-          <p id="next-steps-subtitle" class="print-section-subtitle mt-1 text-sm text-brand-secondary">
-            Com a base visual construída em novembro, o próximo mês foca em escala comercial e consistência editorial — tirando o foco da Black Week.
-          </p>
-        </div>
-
-        <!-- 3 Cartões de Próximos Passos -->
-        <div
-          id="next-steps-grid"
-          class="next-steps-grid-print grid grid-cols-1 gap-4 md:grid-cols-3"
-        >
-          <!-- Renderizado dinamicamente via RELATORIO_DATA -->
-        </div>
-
-        <!-- Rodapé de Fechamento + Ação do Cliente -->
-        <div class="no-print relative overflow-hidden rounded-3xl border border-brand-primary/30 bg-gradient-to-br from-brand-surface via-brand-surface to-[#083A3B] p-6 shadow-glow sm:p-8">
-          <div
-            class="pointer-events-none absolute -bottom-16 -right-12 h-48 w-48 rounded-full bg-brand-primary/10 blur-2xl"
+            class="pointer-events-none absolute -inset-3 rounded-[40px] bg-gradient-to-br from-brand-sage/25 via-white/40 to-brand-primary/15 blur-xl"
             aria-hidden="true"
           ></div>
 
-          <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div class="max-w-xl">
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-primary/15 px-3 py-1 text-xs font-semibold text-brand-primary">
-                <i data-lucide="rocket" class="h-3.5 w-3.5"></i>
-                Pronto para o próximo ciclo
+          <div class="relative mx-auto max-w-md lg:ml-auto lg:max-w-[460px]">
+            <button
+              type="button"
+              id="hero-featured-btn"
+              class="group relative block w-full overflow-hidden rounded-[34px] border-4 border-white bg-white shadow-editorial transition-transform duration-300 hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              aria-label="Ampliar peça em destaque no Lightbox"
+            >
+              <img
+                id="hero-featured-img"
+                src="pecas-web/imagem-3d-01.webp"
+                alt="Peça visual em destaque — Store Goiás"
+                class="aspect-[4/5] w-full object-cover"
+              />
+              <span class="no-print absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-brand-ink/85 px-3 py-1.5 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                <i data-lucide="maximize-2" class="h-3.5 w-3.5 text-brand-primary"></i>
+                Ampliar peça
               </span>
-              <h3 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
-                Vamos alinhar as prioridades de Dezembro?
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
-                Confirme o recebimento deste relatório pelo WhatsApp para definirmos as ofertas de fim de ano e a agenda de visitas em loja.
-              </p>
+            </button>
+
+            <!-- Mini Badge Flutuante 1 (Topo Esquerdo) -->
+            <div class="glass-surface absolute -top-4 left-3 z-10 flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-glass sm:-left-6 sm:-top-5">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary">
+                <i data-lucide="calendar-clock" class="h-4 w-4"></i>
+              </span>
+              <div class="leading-tight">
+                <p id="hero-badge-1-title" class="text-xs font-extrabold text-brand-ink">18 dias</p>
+                <p id="hero-badge-1-sub" class="text-[11px] font-medium text-brand-inkSoft">Ciclo de Implantação</p>
+              </div>
             </div>
 
-            <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+            <!-- Mini Badge Flutuante 2 (Base Direita) -->
+            <div class="glass-surface absolute -bottom-4 right-3 z-10 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 shadow-glass sm:-right-4 sm:bottom-8">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-primary text-brand-ink">
+                <i data-lucide="check" class="h-4 w-4 stroke-[2.6]"></i>
+              </span>
+              <div class="leading-tight">
+                <p id="hero-badge-2-title" class="text-xs font-extrabold text-brand-ink">100% Entregue</p>
+                <p id="hero-badge-2-sub" class="text-[11px] font-medium text-brand-inkSoft">Novembro 2026</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Flutuante Horizontal em Formato Pílula Translúcida -->
+      <div class="mt-12 sm:mt-14">
+        <div
+          id="metrics-bar"
+          class="glass-surface metrics-print-grid grid grid-cols-2 gap-4 rounded-[28px] p-5 shadow-editorial sm:p-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-brand-sage/30 lg:rounded-full lg:px-8 lg:py-5"
+        >
+          <!-- Renderizado dinamicamente via RELATORIO_DATA.kpis -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. SEÇÃO DE ENTREGAS (4 CARDS VERTICAIS DA REFERÊNCIA)
+         ============================================================ -->
+    <section id="entregas" aria-labelledby="sec-entregas-title" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-primaryDark">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
+          ENTREGAS DO PERÍODO
+        </p>
+        <h2 id="sec-entregas-title" class="mt-2.5 text-3xl font-extrabold tracking-tight text-brand-ink sm:text-4xl">
+          O que Construímos em Novembro
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-brand-inkSoft sm:text-base">
+          Quatro frentes integradas para tirar a operação do papel em 18 dias, sustentar a presença na Black Week e construir o acervo proprietário da Store Goiás.
+        </p>
+      </div>
+
+      <div
+        id="deliveries-grid"
+        class="deliveries-print-grid mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
+      >
+        <!-- Renderizado dinamicamente via RELATORIO_DATA.entregas -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. SEÇÃO MOODBOARD VISUAL ("RESUMO VISUAL DAS PEÇAS")
+         ============================================================ -->
+    <section id="moodboard" aria-labelledby="sec-moodboard-title" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-xl">
+          <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-primaryDark">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
+            CURADORIA CRIATIVA
+          </p>
+          <h2 id="sec-moodboard-title" class="mt-2.5 text-3xl font-extrabold tracking-tight text-brand-ink sm:text-4xl">
+            Resumo Visual das Peças
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-brand-inkSoft sm:text-base">
+            Toque em qualquer peça abaixo para visualizar os detalhes em tela cheia. As proporções reais (9:16 e 4:5) são preservadas automaticamente.
+          </p>
+        </div>
+
+        <!-- Filtros sutis em pílula -->
+        <div
+          id="moodboard-filters"
+          class="no-print no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 sm:overflow-visible"
+          role="tablist"
+          aria-label="Filtrar peças do moodboard"
+        >
+          <!-- Renderizado dinamicamente -->
+        </div>
+      </div>
+
+      <div class="no-print mt-3 flex items-center justify-between text-xs font-medium text-brand-inkSoft">
+        <span id="moodboard-count-status" aria-live="polite"></span>
+      </div>
+
+      <!-- Grade Masonry Automática (alimentada por pecas.js) -->
+      <div id="moodboard-grid" class="moodboard-masonry mt-5">
+        <!-- Renderizado dinamicamente a partir de window.PECAS_MOODBOARD -->
+      </div>
+
+      <!-- Estado vazio amigável (caso pasta pecas/ esteja vazia) -->
+      <div
+        id="moodboard-empty"
+        class="hidden rounded-[28px] border border-dashed border-brand-sage/60 bg-white/80 p-10 text-center"
+      >
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary/10 text-brand-primary">
+          <i data-lucide="image-plus" class="h-6 w-6"></i>
+        </div>
+        <h3 class="mt-4 text-base font-bold text-brand-ink">Nenhuma peça encontrada nesta categoria</h3>
+        <p class="mt-1 text-sm text-brand-inkSoft">
+          Adicione arquivos na pasta <code class="rounded bg-brand-bg px-1.5 py-0.5 font-mono text-xs">pecas/</code> e execute <code class="rounded bg-brand-bg px-1.5 py-0.5 font-mono text-xs">python atualizar-pecas.py</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. SEÇÃO SPLIT DE DESTAQUES ("PEQUENOS PASSOS, GRANDES RESULTADOS")
+         ============================================================ -->
+    <section id="destaques" aria-labelledby="sec-destaques-title" class="print-avoid-break mt-20 scroll-mt-24 sm:mt-24">
+      <div class="grid items-center gap-10 rounded-[36px] border border-brand-sage/25 bg-white/85 p-6 shadow-editorial backdrop-blur-sm sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+
+        <!-- Esquerda: Destaque visual + badge flutuante -->
+        <div class="relative lg:col-span-5">
+          <div
+            class="pointer-events-none absolute -bottom-3 -left-3 h-full w-full rounded-[30px] bg-brand-sage/20"
+            aria-hidden="true"
+          ></div>
+
+          <div class="relative">
+            <button
+              type="button"
+              id="highlight-visual-btn"
+              class="group relative block w-full overflow-hidden rounded-[28px] border-2 border-white bg-brand-ink shadow-glass focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              aria-label="Visualizar peça de destaque em tela cheia"
+            >
+              <img
+                id="highlight-visual-img"
+                src="pecas-web/imagem-3d-03.webp"
+                alt="Destaque visual — Acervo Store Goiás"
+                class="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </button>
+
+            <!-- Badge Flutuante -->
+            <div class="glass-surface absolute -bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2 rounded-2xl px-4 py-3 shadow-glass sm:left-5 sm:right-auto">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-primary text-brand-ink">
+                  <i data-lucide="trending-up" class="h-4 w-4"></i>
+                </span>
+                <span id="highlight-floating-badge" class="text-xs font-extrabold text-brand-ink sm:text-sm">
+                  +Constância • ~2 stories/dia
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Direita: Título + Narrativa + 4 Ícones Circulares em Linha -->
+        <div class="pt-3 lg:col-span-7 lg:pt-0">
+          <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-primaryDark">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
+            PEQUENOS PASSOS, GRANDES RESULTADOS
+          </p>
+
+          <h2 id="sec-destaques-title" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-brand-ink sm:text-4xl">
+            Base Visual Pronta para <span class="text-brand-primary">Escalar</span>
+          </h2>
+
+          <p id="highlight-copy" class="mt-4 text-sm leading-relaxed text-brand-inkSoft sm:text-base">
+            Em 18 dias de operação, estruturamos as partes visuais, executamos duas visitas presenciais e consolidamos um banco próprio de imagens — criando a base ideal para tirar o foco exclusivo da Black Week e acelerar a escala comercial em dezembro.
+          </p>
+
+          <!-- 2 destaques sintéticos -->
+          <div id="highlight-notes" class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <!-- Renderizado via RELATORIO_DATA -->
+          </div>
+
+          <!-- 4 Ícones Circulares em Linha (exatamente como a referência) -->
+          <div
+            id="pillars-row"
+            class="mt-7 grid grid-cols-2 gap-4 border-t border-brand-sage/25 pt-6 sm:grid-cols-4"
+          >
+            <!-- Renderizado via RELATORIO_DATA.pilares -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. BANNER FINAL ESCURO ARREDONDADO (CTA DE FECHAMENTO)
+         ============================================================ -->
+    <section id="proximos-passos" aria-labelledby="sec-cta-title" class="mt-20 scroll-mt-24 sm:mt-24">
+      <div class="cta-dark-banner relative overflow-hidden rounded-[36px] bg-brand-ink px-6 py-10 text-white shadow-editorial sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+        <!-- Detalhe luminoso sutil em #00AE75 (não bloqueia cliques) -->
+        <div
+          class="pointer-events-none absolute -right-20 -top-24 h-80 w-80 rounded-full opacity-30 blur-[90px]"
+          style="background: radial-gradient(circle, #00AE75 0%, rgba(7, 39, 45, 0) 70%);"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full opacity-20 blur-[90px]"
+          style="background: radial-gradient(circle, #A1B388 0%, rgba(7, 39, 45, 0) 72%);"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-sage">
+              <span class="h-2 w-2 rounded-full bg-brand-primary"></span>
+              <span id="cta-eyebrow">PRÓXIMO CICLO • DEZEMBRO</span>
+            </p>
+
+            <h2 id="sec-cta-title" class="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-[44px]">
+              Prontos para Acelerar em <span class="text-brand-primary">Dezembro.</span>
+            </h2>
+
+            <p id="cta-subtitle" class="mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+              Com a base visual construída em novembro, dezembro entra com mês completo de calendário editorial, aproveitamento da sazonalidade de fim de ano e continuidade das visitas presenciais em loja.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="no-print mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 id="btn-whatsapp"
                 href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-2xl bg-brand-primary px-5 py-3 text-center text-sm font-bold text-brand-bg shadow-lg shadow-brand-primary/20 transition-all hover:-translate-y-0.5 hover:bg-brand-primaryHover focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                class="group inline-flex min-h-[52px] items-center justify-between gap-3 rounded-full bg-white pl-6 pr-2 text-sm font-extrabold text-brand-ink shadow-lg transition-all hover:-translate-y-0.5 hover:bg-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:justify-center"
               >
-                <i data-lucide="message-circle" class="h-4 w-4 shrink-0"></i>
-                <span>Alinhar Prioridades de Dezembro no WhatsApp</span>
+                <span>Alinhar Prioridades no WhatsApp</span>
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-primary text-brand-ink transition-transform group-hover:rotate-45">
+                  <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </span>
               </a>
 
               <button
                 type="button"
-                id="btn-print-bottom"
-                class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-2xl border border-brand-secondary/60 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-all hover:border-brand-secondary hover:bg-brand-secondary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary"
+                id="btn-print-cta"
+                class="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 text-sm font-semibold text-white transition-all hover:border-brand-sage hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               >
-                <i data-lucide="printer" class="h-4 w-4 shrink-0 text-brand-secondary"></i>
-                <span>Baixar / Imprimir PDF</span>
+                <i data-lucide="file-down" class="h-4 w-4 text-brand-sage"></i>
+                <span>Baixar Relatório em PDF</span>
               </button>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
 
-    <!-- Assinatura de Rodapé -->
-    <footer class="print-footer-note mt-12 border-t border-brand-secondary/15 pt-6 text-center sm:flex sm:items-center sm:justify-between sm:text-left">
-      <div class="flex items-center justify-center gap-2 text-xs text-brand-secondary sm:justify-start">
-        <span class="h-2 w-2 rounded-full bg-brand-primary"></span>
-        <span id="footer-left">Gênese Digital • Relatório Executivo de Entregas</span>
+          <!-- 3 Frentes de Dezembro dentro do banner -->
+          <div id="december-cards" class="grid gap-3 lg:col-span-5">
+            <!-- Renderizado dinamicamente via RELATORIO_DATA.proximosPassos -->
+          </div>
+        </div>
       </div>
-      <p id="footer-right" class="mt-2 text-xs text-brand-secondary/80 sm:mt-0">
-        Store Goiás • Novembro 2026
+    </section>
+
+    <!-- ============================================================
+         7. RODAPÉ MINIMALISTA
+         ============================================================ -->
+    <footer class="mt-16 border-t border-brand-sage/35 pt-6 text-center sm:flex sm:items-center sm:justify-between sm:text-left">
+      <p id="footer-signature" class="text-xs font-semibold text-brand-inkSoft sm:text-sm">
+        Gênese Digital • Relatório exclusivo para Store Goiás
+      </p>
+      <p id="footer-period" class="mt-2 text-xs font-medium text-brand-inkSoft/80 sm:mt-0">
+        Novembro 2026 • Ciclo 01
       </p>
     </footer>
+  </main>
+
+  <!-- ============================================================
+       LIGHTBOX EM TELA CHEIA (MOODBOARD)
+       ============================================================ -->
+  <div
+    id="lightbox-modal"
+    class="lightbox-backdrop pointer-events-none fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <!-- Barra superior do Lightbox -->
+    <div class="mb-4 flex w-full max-w-5xl items-center justify-between gap-4 text-white">
+      <div class="min-w-0">
+        <p id="lightbox-meta" class="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-sage">
+          STORIES • 9:16
+        </p>
+        <h3 id="lightbox-title" class="truncate text-base font-bold text-white sm:text-lg">
+          Visualização da Peça
+        </h3>
+      </div>
+
+      <button
+        type="button"
+        id="lightbox-close"
+        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-brand-primary hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        aria-label="Fechar visualização"
+      >
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Área central da imagem com navegação -->
+    <div class="relative flex w-full max-w-5xl flex-1 items-center justify-center overflow-hidden">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="absolute left-1 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:left-3"
+        aria-label="Peça anterior"
+      >
+        <i data-lucide="chevron-left" class="h-5 w-5"></i>
+      </button>
+
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[76vh] max-w-full rounded-2xl object-contain shadow-2xl ring-1 ring-white/15"
+      />
+
+      <video
+        id="lightbox-video"
+        controls
+        playsinline
+        preload="none"
+        class="hidden max-h-[76vh] max-w-full rounded-2xl bg-black object-contain shadow-2xl ring-1 ring-white/15"
+      ></video>
+
+      <button
+        type="button"
+        id="lightbox-next"
+        class="absolute right-1 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-brand-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:right-3"
+        aria-label="Próxima peça"
+      >
+        <i data-lucide="chevron-right" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Contador inferior -->
+    <div class="mt-4 flex items-center gap-3 text-xs font-medium text-white/75">
+      <span id="lightbox-counter">1 de 6</span>
+      <span class="text-white/30">•</span>
+      <span class="hidden sm:inline">Use as setas do teclado ou ESC para fechar</span>
+      <span class="sm:hidden">Toque fora ou no X para fechar</span>
+    </div>
   </div>
 
+  <!-- Lista automática de imagens da pasta pecas/ (gerada por atualizar-pecas.py) -->
+  <script src="pecas.js"></script>
+
   <!-- ======================================================================
-       CONFIGURAÇÃO E LÓGICA INTERATIVA
-       Edite apenas RELATORIO_DATA abaixo para atualizar nos próximos meses.
+       CONFIGURAÇÃO DO RELATÓRIO E LÓGICA INTERATIVA
+       Edite RELATORIO_DATA abaixo para atualizar nos próximos meses em segundos.
        ====================================================================== -->
   <script>
     const RELATORIO_DATA = {
       agencia: "Gênese Digital",
       cliente: "Store Goiás",
       mesReferencia: "Novembro 2026",
-      badgeTopo: "RELATÓRIO DE ENTREGAS • NOVEMBRO 2026",
-      periodoCurto: "13/11 a 30/11/2026",
-      subtituloPeriodo: "Período de atuação: 13/11/2026 a 30/11/2026 (18 dias de implantação)",
-      duracaoBadge: "18 dias",
-      cicloProgresso: {
-        percentual: 100,
-        label: "Ciclo de Implantação",
-        legenda: "Todas as frentes planejadas para o 1º ciclo foram entregues.",
+      eyebrowHero: "RELATÓRIO MENSAL • 13/11 A 30/11/2026",
+      subtituloHero:
+        "Resumo executivo do 1º ciclo de implantação da Store Goiás: 18 dias de trabalho em novembro unindo direção visual, visitas presenciais em loja e conteúdos estratégicos para a Black Week.",
+      badgesHero: {
+        badge1Titulo: "18 dias",
+        badge1Sub: "Ciclo de Implantação",
+        badge2Titulo: "100% Entregue",
+        badge2Sub: "Novembro 2026",
       },
 
-      // Número no formato DDI + DDD + Número (somente dígitos). Substitua pelo número oficial da Gênese Digital.
+      // Número no formato DDI + DDD + Número (apenas dígitos).
       whatsapp: {
-        numero: "5562999999999",
+        numero: "5562992172744",
         mensagem:
-          "Olá, equipe Gênese Digital! Confirmo o recebimento do Relatório de Entregas de Novembro 2026 da Store Goiás. Vamos alinhar as prioridades de Dezembro?",
+          "Olá, equipe Gênese Digital! Acabei de conferir o Relatório de Entregas de Novembro 2026 da Store Goiás e o Moodboard das peças. Vamos alinhar as prioridades de Dezembro?",
       },
 
-      // Painel de Indicadores (KPIs)
+      // Barra flutuante de 4 métricas principais
       kpis: [
         {
-          id: "stories",
           valor: 32,
-          prefixo: "",
           sufixo: "",
           titulo: "Stories Entregues",
-          descricao: "Movimentação diária e vitrine",
-          icone: "smartphone",
+          detalhe: "Movimentação diária e vitrine",
         },
         {
-          id: "reels",
           valor: 1,
-          prefixo: "",
           sufixo: "",
-          titulo: "Vídeo para Feed (Reels)",
-          descricao: "Captação, edição e finalização",
-          icone: "clapperboard",
+          titulo: "Vídeo Feed (Reels)",
+          detalhe: "Captação, edição e finalização",
         },
         {
-          id: "visitas",
           valor: 2,
-          prefixo: "",
           sufixo: "",
-          titulo: "Visitas Presenciais",
-          descricao: "2h cada • total de 4h em loja",
-          icone: "map-pin",
+          titulo: "Visitas Presenciais (4h)",
+          detalhe: "2 sessões de 2h em loja",
         },
         {
-          id: "fotos",
           valor: 100,
-          prefixo: "",
           sufixo: "%",
           titulo: "Fotos de Produtos",
-          descricao: "Banco visual para catálogo e ofertas",
-          icone: "camera",
+          detalhe: "Banco visual proprietário",
         },
       ],
 
-      // Categorias dos botões de filtro
-      categoriasFiltro: [
-        "Todas",
-        "Conteúdo Diário",
-        "Vídeo",
-        "Presencial",
-        "Fotografia",
-      ],
-
-      // Detalhamento das Entregas
+      // 4 Cards Verticais de Entregas
       entregas: [
         {
-          id: "entrega-stories",
-          categoria: "Conteúdo Diário",
-          quantidade: "32 entregas",
-          titulo: "32 Stories Estratégicos",
-          icone: "layers",
+          id: "stories",
+          icone: "smartphone",
+          tag: "32 peças",
+          titulo: "Stories Estratégicos",
           resumo:
             "Produção e entrega de sequências para movimentação diária, exposição de produtos e aproximação com a audiência.",
-          status: "Concluído",
           detalhes: [
             "Exposição estratégica de produtos em destaque, vitrine de loja e rotina comercial com foco na Black Week.",
             "Sequências estruturadas para gerar proximidade, reconhecimento de marca e resposta direta.",
           ],
-          impacto:
-            "Presença diária ativa e vitrine digital atualizada durante todo o período de implantação, mas com algumas ressalvas nos resultados devido à adaptação de nicho e a fatores externos, como o momento do clube, que influenciaram no resultado final do projeto.",
+          resultado:
+            "Presença diária ativa e vitrine digital atualizada durante todo o período de implantação, com ressalvas naturais devido à adaptação de nicho e a fatores externos como o momento do clube.",
         },
         {
-          id: "entrega-reels",
-          categoria: "Vídeo",
-          quantidade: "1 vídeo",
-          titulo: "1 Vídeo para Feed (Reels)",
-          icone: "film",
+          id: "reels",
+          icone: "clapperboard",
+          tag: "1 vídeo",
+          titulo: "Vídeo para Feed / Reels",
           resumo:
             "Captação, edição e finalização de vídeo focado em alcance e dinamismo, a fim de divulgar melhor a Black Week.",
-          status: "Concluído",
           detalhes: [
             "Roteirização ágil e captação orientada para retenção nos primeiros segundos.",
             "Edição dinâmica com ritmo editorial, tratamento visual e acabamento profissional.",
             "Peça pensada para fortalecer o posicionamento da Store Goiás e ampliar o alcance orgânico.",
           ],
-          impacto: "Ativo audiovisual de alto impacto no feed.",
+          resultado: "Ativo audiovisual de alto impacto no feed.",
         },
         {
-          id: "entrega-visitas",
-          categoria: "Presencial",
-          quantidade: "2 visitas • 4h",
-          titulo: "2 Visitas Técnicas Presenciais (4h totais)",
-          icone: "store",
+          id: "visitas",
+          icone: "map-pin",
+          tag: "2 visitas • 4h",
+          titulo: "Visitas Presenciais",
           resumo:
-            "Duas sessões presenciais de 2 horas cada em loja para direção, captação de cenas e alinhamento prático.",
-          status: "Concluído",
+            "Duas sessões presenciais de 2 horas cada em loja (total de 4h) para direção, captação de cenas e alinhamento prático.",
           detalhes: [
             "Duas imersões presenciais de 2 horas cada diretamente na unidade da Store Goiás.",
             "Direção criativa em tempo real para captação de cenas, detalhes de produtos e bastidores.",
             "Alinhamento prático com a equipe local para acelerar aprovações e próximos conteúdos.",
           ],
-          impacto: "Material autêntico de loja e sintonia operacional entre agência e equipe interna.",
+          resultado: "Material autêntico de loja e sintonia operacional entre agência e equipe interna.",
         },
         {
-          id: "entrega-fotos",
-          categoria: "Fotografia",
-          quantidade: "100% entregue",
-          titulo: "Sessão Fotográfica de Produtos",
-          icone: "image",
+          id: "fotografia",
+          icone: "camera",
+          tag: "Sessão completa",
+          titulo: "Fotografia de Produtos",
           resumo:
-            "Produção de fotos profissionais dos produtos para atualização de vitrine das peças promocionais.",
-          status: "Concluído",
+            "Produção de fotos profissionais dos produtos para atualização de vitrine das peças promocionais, catálogo e campanhas.",
           detalhes: [
             "Fotografia com enquadramento limpo e foco em valorização estética dos produtos.",
             "Seleção e tratamento para uso imediato em vitrine digital, catálogo e campanhas.",
             "Construção de acervo visual proprietário reutilizável em criativos e ofertas futuras.",
           ],
-          impacto: "Elevação imediata da percepção de valor da marca e agilidade para campanhas comerciais.",
+          resultado: "Elevação imediata da percepção de valor da marca e agilidade para campanhas comerciais.",
         },
       ],
 
-      // Linha do Tempo do Ciclo
-      linhaDoTempo: [
-        {
-          etapa: "01",
-          data: "13/11",
-          titulo: "Início da parceria e implantação",
-          descricao: "Kickoff, diagnóstico visual e ativação imediata da rotina de entregas.",
-        },
-        {
-          etapa: "02",
-          data: "Em Loja",
-          titulo: "Captações presenciais em loja",
-          descricao: "2 visitas técnicas de 2 horas cada (total de 4h) para direção e gravações.",
-        },
-        {
-          etapa: "03",
-          data: "Ciclo Ativo",
-          titulo: "Produção contínua",
-          descricao: "Entrega de 32 stories estratégicos, 1 Reels para o feed e fotos de produtos.",
-        },
-        {
-          etapa: "04",
-          data: "30/11",
-          titulo: "Fechamento do 1º ciclo",
-          descricao: "Implantação concluída e base visual proprietária pronta para escalar em dezembro.",
-        },
-      ],
+      // Seção Split de Destaques ("Pequenos Passos, Grandes Resultados")
+      destaques: {
+        badgeFlutuante: "+Constância • ~2 stories/dia",
+        textoPrincipal:
+          "Em 18 dias de operação, estruturamos as partes visuais, executamos duas visitas presenciais e colocamos o conteúdo no ar sem fricção — consolidando o acervo ideal para escalar em dezembro.",
+        notas: [
+          {
+            titulo: "Adaptação na implantação",
+            texto:
+              "Operação estruturada em 18 dias com alinhamento prático em loja e entregas no ar desde o início.",
+          },
+          {
+            titulo: "Banco próprio de imagens",
+            texto:
+              "Acervo fotográfico profissional pronto para catálogo, ofertas comerciais e campanhas de fim de ano.",
+          },
+        ],
+        pilares: [
+          { icone: "zap", titulo: "Implantação Ágil" },
+          { icone: "repeat", titulo: "Constância Diária" },
+          { icone: "images", titulo: "Banco de Imagens" },
+          { icone: "trending-up", titulo: "Foco em Vendas" },
+        ],
+      },
 
-      // Destaques de Novembro
-      destaquesTitulo: "Destaques de Novembro",
-      destaques: [
-        {
-          icone: "zap",
-          titulo: "Adaptação na implantação",
-          descricao:
-            "Em 18 dias de operação, estruturamos as partes visuais, executamos duas visitas presenciais e colocamos o conteúdo no ar sem fricção.",
-        },
-        {
-          icone: "folder-check",
-          titulo: "Banco próprio de imagens",
-          descricao:
-            "A sessão fotográfica consolidou um acervo visual profissional pronto para catálogo, ofertas comerciais e campanhas de fim de ano.",
-        },
-      ],
-
-      // Próximos Passos (Dezembro)
+      // Banner Final — Próximo Ciclo (Dezembro)
       proximosPassos: {
-        mes: "Dezembro",
+        eyebrow: "PRÓXIMO CICLO • DEZEMBRO",
         subtitulo:
           "Com a base visual construída em novembro, o próximo mês foca em escala comercial e consistência editorial — tirando o foco da Black Week.",
         itens: [
           {
-            numero: "01",
             icone: "calendar-days",
             titulo: "Mês completo de calendário editorial",
-            descricao:
-              "Com a operação já implantada, dezembro contará com planejamento integral, ampliando consistência entre Feed, Reels e Stories.",
+            texto: "Planejamento integral ampliando consistência entre Feed, Reels e Stories.",
           },
           {
-            numero: "02",
             icone: "gift",
             titulo: "Sazonalidade de fim de ano",
-            descricao:
-              "Aproveitamento estratégico das datas comerciais de dezembro com peças focadas em desejo, ofertas e conversão usando o novo banco visual.",
+            texto: "Campanhas comerciais focadas em desejo, ofertas e conversão usando o novo banco visual.",
           },
           {
-            numero: "03",
             icone: "users",
             titulo: "Cadência de visitas presenciais",
-            descricao:
-              "Manutenção das sessões técnicas em loja para renovar captações de novidades, campanhas sazonais e fortalecer o alinhamento comercial.",
+            texto: "Sessões técnicas em loja para renovar captações de novidades e alinhamento comercial.",
           },
         ],
       },
@@ -830,7 +905,7 @@
     // ======================================================================
     // UTILITÁRIOS SEGUROS (localStorage protegido por try/catch)
     // ======================================================================
-    const STORAGE_KEY = "genese_relatorio_store_goias_nov_2026_v1";
+    const STORAGE_KEY = "genese_editorial_store_goias_nov_2026_v1";
 
     function safeStorageGet(key) {
       try {
@@ -846,7 +921,7 @@
           window.localStorage.setItem(key, value);
         }
       } catch (err) {
-        // Ignora falhas de privacidade / iframe sandbox silenciosamente
+        // Ignora bloqueios de privacidade / iframe sandbox
       }
     }
 
@@ -859,538 +934,661 @@
         .replace(/'/g, "&#39;");
     }
 
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
     // Estado da interface
+    const allPieces = Array.isArray(window.PECAS_MOODBOARD) ? window.PECAS_MOODBOARD : [];
     const uiState = {
-      activeCategory: "Todas",
-      expandedIds: new Set(),
+      activeMoodboardFilter: "Todas",
+      expandedDeliveries: new Set(),
+      visiblePieces: [],
+      lightboxIndex: 0,
+      lightboxOpen: false,
     };
 
-    // ======================================================================
-    // RENDERIZAÇÃO DO HERO E RODAPÉ
-    // ======================================================================
-    function hydrateStaticSections() {
-      document.title = `Relatório de Entregas — ${RELATORIO_DATA.cliente} | ${RELATORIO_DATA.mesReferencia}`;
-
-      const badgeSpan = document.querySelector("#hero-badge span:last-child");
-      if (badgeSpan) badgeSpan.textContent = RELATORIO_DATA.badgeTopo;
-
-      const clientEl = document.getElementById("hero-client");
-      if (clientEl) clientEl.textContent = RELATORIO_DATA.cliente;
-
-      const subtitleEl = document.getElementById("hero-subtitle");
-      if (subtitleEl) subtitleEl.textContent = RELATORIO_DATA.subtituloPeriodo;
-
-      const agencyEl = document.getElementById("hero-agency");
-      if (agencyEl) {
-        agencyEl.innerHTML = `Preparado por <strong class="font-semibold text-white">${escapeHtml(
-          RELATORIO_DATA.agencia
-        )}</strong>`;
+    // Intercala Stories e Feed/Fotos na visualização "Todas" para ritmo Masonry equilibrado
+    function getOrderedPieces(filter) {
+      if (filter !== "Todas") {
+        return allPieces.filter((p) => p.categoria === filter);
       }
-
-      const cycleLabel = document.getElementById("cycle-status-label");
-      const cyclePct = document.getElementById("cycle-status-pct");
-      const cycleCaption = document.getElementById("cycle-status-caption");
-      const progressBar = document.getElementById("cycle-progress-bar");
-
-      if (cycleLabel) cycleLabel.textContent = RELATORIO_DATA.cicloProgresso.label;
-      if (cyclePct) cyclePct.textContent = `${RELATORIO_DATA.cicloProgresso.percentual}% concluído`;
-      if (cycleCaption) cycleCaption.textContent = RELATORIO_DATA.cicloProgresso.legenda;
-      if (progressBar) {
-        progressBar.setAttribute("aria-valuenow", String(RELATORIO_DATA.cicloProgresso.percentual));
-        requestAnimationFrame(() => {
-          progressBar.style.width = `${RELATORIO_DATA.cicloProgresso.percentual}%`;
-        });
+      const stories = allPieces.filter((p) => p.categoria === "Stories");
+      const feed = allPieces.filter((p) => p.categoria !== "Stories");
+      const mixed = [];
+      const maxLen = Math.max(stories.length, feed.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (feed[i]) mixed.push(feed[i]);
+        if (stories[i]) mixed.push(stories[i]);
       }
-
-      const periodPill = document.getElementById("kpi-period-pill");
-      if (periodPill) periodPill.textContent = RELATORIO_DATA.periodoCurto;
-
-      const durationBadge = document.getElementById("timeline-duration-badge");
-      if (durationBadge) durationBadge.textContent = RELATORIO_DATA.duracaoBadge;
-
-      const highlightsTitle = document.getElementById("highlights-title");
-      if (highlightsTitle) highlightsTitle.textContent = RELATORIO_DATA.destaquesTitulo;
-
-      const nextMonthTitle = document.getElementById("next-month-title");
-      if (nextMonthTitle) nextMonthTitle.textContent = RELATORIO_DATA.proximosPassos.mes;
-
-      const nextStepsSubtitle = document.getElementById("next-steps-subtitle");
-      if (nextStepsSubtitle && RELATORIO_DATA.proximosPassos.subtitulo) {
-        nextStepsSubtitle.textContent = RELATORIO_DATA.proximosPassos.subtitulo;
-      }
-
-      // WhatsApp CTA
-      const whatsappBtn = document.getElementById("btn-whatsapp");
-      if (whatsappBtn) {
-        const cleanNumber = String(RELATORIO_DATA.whatsapp.numero).replace(/\D/g, "");
-        const encodedText = encodeURIComponent(RELATORIO_DATA.whatsapp.mensagem);
-        whatsappBtn.href = `https://wa.me/${cleanNumber}?text=${encodedText}`;
-      }
-
-      const footerLeft = document.getElementById("footer-left");
-      const footerRight = document.getElementById("footer-right");
-      if (footerLeft) footerLeft.textContent = `${RELATORIO_DATA.agencia} • Relatório Executivo de Entregas`;
-      if (footerRight) footerRight.textContent = `${RELATORIO_DATA.cliente} • ${RELATORIO_DATA.mesReferencia}`;
+      return mixed;
     }
 
     // ======================================================================
-    // 2. PAINEL DE INDICADORES (KPIs) + ANIMAÇÃO DE CONTAGEM
+    // HIDRATAÇÃO DE TEXTOS E CONEXÕES
     // ======================================================================
-    function renderKpis() {
-      const grid = document.getElementById("kpi-grid");
-      if (!grid) return;
+    function hydrateBaseContent() {
+      document.title = `Relatório de Entregas — ${RELATORIO_DATA.cliente} | ${RELATORIO_DATA.mesReferencia}`;
 
-      grid.innerHTML = RELATORIO_DATA.kpis
+      const eyebrow = document.getElementById("hero-eyebrow");
+      const subHero = document.getElementById("hero-subtitle");
+      const b1t = document.getElementById("hero-badge-1-title");
+      const b1s = document.getElementById("hero-badge-1-sub");
+      const b2t = document.getElementById("hero-badge-2-title");
+      const b2s = document.getElementById("hero-badge-2-sub");
+
+      if (eyebrow) eyebrow.textContent = RELATORIO_DATA.eyebrowHero;
+      if (subHero) subHero.textContent = RELATORIO_DATA.subtituloHero;
+      if (b1t) b1t.textContent = RELATORIO_DATA.badgesHero.badge1Titulo;
+      if (b1s) b1s.textContent = RELATORIO_DATA.badgesHero.badge1Sub;
+      if (b2t) b2t.textContent = RELATORIO_DATA.badgesHero.badge2Titulo;
+      if (b2s) b2s.textContent = RELATORIO_DATA.badgesHero.badge2Sub;
+
+      // Seleciona peças de destaque no Hero e na seção Split a partir do pecas.js (apenas imagens)
+      const heroImg = document.getElementById("hero-featured-img");
+      const highlightImg = document.getElementById("highlight-visual-img");
+      const imagePieces = allPieces.filter((p) => p.tipo !== "video");
+      const feedPieces = imagePieces.filter((p) => p.proporcao === "4:5");
+      const featuredHeroPiece = feedPieces[0] || imagePieces[0];
+      const featuredHighlightPiece = feedPieces[feedPieces.length - 1] || imagePieces[1] || imagePieces[0];
+
+      if (heroImg && featuredHeroPiece) {
+        heroImg.src = encodeURI(featuredHeroPiece.arquivo);
+        heroImg.alt = featuredHeroPiece.titulo;
+        heroImg.dataset.pieceId = featuredHeroPiece.id;
+      }
+
+      if (highlightImg && featuredHighlightPiece) {
+        highlightImg.src = encodeURI(featuredHighlightPiece.arquivo);
+        highlightImg.alt = featuredHighlightPiece.titulo;
+        highlightImg.dataset.pieceId = featuredHighlightPiece.id;
+      }
+
+      // Destaques Split
+      const floatBadge = document.getElementById("highlight-floating-badge");
+      const copyEl = document.getElementById("highlight-copy");
+      if (floatBadge) floatBadge.textContent = RELATORIO_DATA.destaques.badgeFlutuante;
+      if (copyEl) copyEl.textContent = RELATORIO_DATA.destaques.textoPrincipal;
+
+      // Banner Final + WhatsApp
+      const ctaEyebrow = document.getElementById("cta-eyebrow");
+      const ctaSub = document.getElementById("cta-subtitle");
+      const whatsappBtn = document.getElementById("btn-whatsapp");
+      if (ctaEyebrow) ctaEyebrow.textContent = RELATORIO_DATA.proximosPassos.eyebrow;
+      if (ctaSub) ctaSub.textContent = RELATORIO_DATA.proximosPassos.subtitulo;
+      if (whatsappBtn) {
+        const cleanNum = String(RELATORIO_DATA.whatsapp.numero).replace(/\D/g, "");
+        const encodedMsg = encodeURIComponent(RELATORIO_DATA.whatsapp.mensagem);
+        whatsappBtn.href = `https://wa.me/${cleanNum}?text=${encodedMsg}`;
+      }
+
+      const footerSig = document.getElementById("footer-signature");
+      const footerPer = document.getElementById("footer-period");
+      if (footerSig) {
+        footerSig.textContent = `${RELATORIO_DATA.agencia} • Relatório exclusivo para ${RELATORIO_DATA.cliente}`;
+      }
+      if (footerPer) {
+        footerPer.textContent = `${RELATORIO_DATA.mesReferencia} • Ciclo 01`;
+      }
+    }
+
+    // ======================================================================
+    // 2. BARRA FLUTUANTE DE MÉTRICAS + CONTAGEM ANIMADA
+    // ======================================================================
+    function renderMetricsBar() {
+      const bar = document.getElementById("metrics-bar");
+      if (!bar) return;
+
+      bar.innerHTML = RELATORIO_DATA.kpis
         .map(
           (kpi) => `
-          <article class="print-card group relative flex flex-col justify-between rounded-2xl border border-brand-secondary/20 bg-brand-surface p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/45 hover:bg-brand-surfaceHover sm:p-5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary transition-colors group-hover:bg-brand-primary/20">
-                <i data-lucide="${escapeHtml(kpi.icone)}" class="h-5 w-5"></i>
-              </div>
-              <span class="rounded-full bg-brand-bg/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-brand-secondary">
-                Entregue
-              </span>
-            </div>
-
-            <div class="mt-4 sm:mt-5">
-              <div
-                class="kpi-counter tabular-nums text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl"
-                data-target="${Number(kpi.valor)}"
-                data-prefix="${escapeHtml(kpi.prefixo || "")}"
-                data-suffix="${escapeHtml(kpi.sufixo || "")}"
-              >
-                ${escapeHtml(kpi.prefixo || "")}0${escapeHtml(kpi.sufixo || "")}
-              </div>
-              <h3 class="mt-1.5 text-sm font-bold leading-snug text-white sm:text-base">
-                ${escapeHtml(kpi.titulo)}
-              </h3>
-              <p class="mt-1 text-xs leading-relaxed text-brand-secondary">
-                ${escapeHtml(kpi.descricao)}
-              </p>
-            </div>
-          </article>
+          <div class="flex flex-col items-start justify-center px-1 sm:px-3 lg:items-center lg:px-5 lg:text-center">
+            <span
+              class="kpi-counter tabular-nums text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl"
+              data-target="${Number(kpi.valor)}"
+              data-suffix="${escapeHtml(kpi.sufixo || "")}"
+            >0${escapeHtml(kpi.sufixo || "")}</span>
+            <span class="mt-1 text-xs font-bold text-brand-ink sm:text-sm">${escapeHtml(kpi.titulo)}</span>
+            <span class="mt-0.5 text-[11px] font-medium text-brand-inkSoft">${escapeHtml(kpi.detalhe)}</span>
+          </div>
         `
         )
         .join("");
     }
 
-    function animateKpiCounters() {
-      const counters = document.querySelectorAll(".kpi-counter");
+    function animateCounters() {
+      const els = document.querySelectorAll(".kpi-counter");
       const reduceMotion =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      counters.forEach((el, index) => {
+      els.forEach((el, idx) => {
         const target = Number(el.dataset.target) || 0;
-        const prefix = el.dataset.prefix || "";
         const suffix = el.dataset.suffix || "";
 
         if (reduceMotion) {
-          el.textContent = `${prefix}${target}${suffix}`;
+          el.textContent = `${target}${suffix}`;
           return;
         }
 
-        const duration = target <= 5 ? 650 : 1150;
-        const startDelay = index * 90;
-        let startTime = null;
+        const duration = target <= 5 ? 600 : 1050;
+        const delay = idx * 80;
+        let start = null;
 
-        function step(timestamp) {
-          if (!startTime) startTime = timestamp;
-          const elapsed = timestamp - startTime;
-
-          if (elapsed < startDelay) {
-            requestAnimationFrame(step);
+        function tick(now) {
+          if (!start) start = now;
+          const elapsed = now - start;
+          if (elapsed < delay) {
+            requestAnimationFrame(tick);
             return;
           }
-
-          const progress = Math.min((elapsed - startDelay) / duration, 1);
-          // Ease-out cubic para desaceleração elegante no número final
+          const progress = Math.min((elapsed - delay) / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          const currentValue = Math.round(eased * target);
-          el.textContent = `${prefix}${currentValue}${suffix}`;
-
+          el.textContent = `${Math.round(eased * target)}${suffix}`;
           if (progress < 1) {
-            requestAnimationFrame(step);
+            requestAnimationFrame(tick);
           } else {
-            el.textContent = `${prefix}${target}${suffix}`;
+            el.textContent = `${target}${suffix}`;
           }
         }
 
-        requestAnimationFrame(step);
+        requestAnimationFrame(tick);
       });
     }
 
     // ======================================================================
-    // 3. FILTRO E CARDS EXPANSÍVEIS DAS ENTREGAS
+    // 3. SEÇÃO DE ENTREGAS (4 CARDS VERTICAIS DA REFERÊNCIA)
     // ======================================================================
-    function renderFilters() {
-      const bar = document.getElementById("filter-bar");
-      if (!bar) return;
+    function renderDeliveries() {
+      const grid = document.getElementById("deliveries-grid");
+      if (!grid) return;
 
-      bar.innerHTML = RELATORIO_DATA.categoriasFiltro
+      grid.innerHTML = RELATORIO_DATA.entregas
+        .map((item) => {
+          const isOpen = uiState.expandedDeliveries.has(item.id);
+          return `
+            <article
+              class="delivery-card print-avoid-break group flex flex-col justify-between rounded-[28px] border border-brand-sage/25 bg-white p-6 shadow-editorial transition-all duration-200 hover:-translate-y-1 hover:border-brand-primary/40 hover:shadow-cardHover"
+              data-delivery-id="${escapeHtml(item.id)}"
+            >
+              <div>
+                <!-- Topo do card: ícone à esquerda + seta circular discreta à direita -->
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary/10 text-brand-primary">
+                    <i data-lucide="${escapeHtml(item.icone)}" class="h-5 w-5"></i>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="delivery-toggle no-print inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-bg text-brand-ink transition-all group-hover:bg-brand-ink group-hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+                    aria-expanded="${isOpen ? "true" : "false"}"
+                    aria-label="Expandir detalhes de ${escapeHtml(item.titulo)}"
+                  >
+                    <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform ${isOpen ? "rotate-90" : ""}"></i>
+                  </button>
+                </div>
+
+                <span class="mt-5 inline-flex items-center rounded-full bg-brand-bg px-3 py-1 text-[11px] font-bold text-brand-primaryDark">
+                  ${escapeHtml(item.tag)}
+                </span>
+
+                <h3 class="mt-3 text-lg font-extrabold leading-snug text-brand-ink">
+                  ${escapeHtml(item.titulo)}
+                </h3>
+
+                <p class="mt-2.5 text-sm leading-relaxed text-brand-inkSoft">
+                  ${escapeHtml(item.resumo)}
+                </p>
+
+                <!-- Detalhes expansíveis -->
+                <div class="card-accordion ${isOpen ? "is-open" : ""}">
+                  <div class="card-accordion-inner">
+                    <div class="mt-4 border-t border-brand-sage/25 pt-4">
+                      <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-primaryDark">
+                        Escopo Executado
+                      </p>
+                      <ul class="mt-2 space-y-1.5">
+                        ${item.detalhes
+                          .map(
+                            (d) => `
+                            <li class="flex items-start gap-2 text-xs leading-relaxed text-brand-inkSoft">
+                              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary"></span>
+                              <span>${escapeHtml(d)}</span>
+                            </li>
+                          `
+                          )
+                          .join("")}
+                      </ul>
+                      <div class="mt-3 rounded-2xl bg-brand-bg p-3">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-ink">
+                          Resultado Prático
+                        </p>
+                        <p class="mt-1 text-xs leading-relaxed text-brand-inkSoft">
+                          ${escapeHtml(item.resultado)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="delivery-toggle no-print mt-5 inline-flex w-fit items-center gap-1.5 text-xs font-bold text-brand-primaryDark transition-colors hover:text-brand-ink focus:outline-none focus-visible:underline"
+                aria-expanded="${isOpen ? "true" : "false"}"
+              >
+                <span class="toggle-text">${isOpen ? "Ocultar detalhes" : "Ver detalhes"}</span>
+                <i data-lucide="chevron-down" class="h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}"></i>
+              </button>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".delivery-card").forEach((card) => {
+        const id = card.dataset.deliveryId;
+        const buttons = card.querySelectorAll(".delivery-toggle");
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (uiState.expandedDeliveries.has(id)) {
+              uiState.expandedDeliveries.delete(id);
+            } else {
+              uiState.expandedDeliveries.add(id);
+            }
+            renderDeliveries();
+          });
+        });
+      });
+
+      refreshIcons();
+    }
+
+    // ======================================================================
+    // 4. MOODBOARD VISUAL + FILTROS + LIGHTBOX
+    // ======================================================================
+    function getAvailableCategories() {
+      const base = ["Todas", "Stories", "Feed / Fotos"];
+      if (allPieces.some((p) => p.categoria === "Reels")) {
+        base.push("Reels");
+      }
+      return base;
+    }
+
+    function renderMoodboardFilters() {
+      const container = document.getElementById("moodboard-filters");
+      if (!container) return;
+
+      const categories = getAvailableCategories();
+      container.innerHTML = categories
         .map((cat) => {
-          const isActive = uiState.activeCategory === cat;
+          const isActive = uiState.activeMoodboardFilter === cat;
           const count =
             cat === "Todas"
-              ? RELATORIO_DATA.entregas.length
-              : RELATORIO_DATA.entregas.filter((item) => item.categoria === cat).length;
+              ? allPieces.length
+              : allPieces.filter((p) => p.categoria === cat).length;
 
           return `
             <button
               type="button"
               role="tab"
               aria-selected="${isActive ? "true" : "false"}"
-              data-category="${escapeHtml(cat)}"
-              class="filter-btn inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-sm ${
+              data-filter="${escapeHtml(cat)}"
+              class="mood-filter-btn inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary sm:text-sm ${
                 isActive
-                  ? "border-brand-primary bg-brand-primary text-brand-bg shadow-md shadow-brand-primary/20"
-                  : "border-brand-secondary/25 bg-brand-surface text-brand-secondary hover:border-brand-primary/50 hover:text-white"
+                  ? "bg-brand-ink text-white shadow-sm"
+                  : "border border-brand-sage/35 bg-white/85 text-brand-inkSoft hover:border-brand-ink/40 hover:text-brand-ink"
               }"
             >
               <span>${escapeHtml(cat)}</span>
-              <span class="rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
-                isActive ? "bg-brand-bg/20 text-brand-bg" : "bg-brand-bg/60 text-brand-secondary"
+              <span class="rounded-full px-1.5 py-0.5 text-[11px] ${
+                isActive ? "bg-brand-primary text-brand-ink" : "bg-brand-bg text-brand-inkSoft"
               }">${count}</span>
             </button>
           `;
         })
         .join("");
 
-      bar.querySelectorAll(".filter-btn").forEach((btn) => {
+      container.querySelectorAll(".mood-filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          uiState.activeCategory = btn.dataset.category || "Todas";
-          safeStorageSet(STORAGE_KEY, JSON.stringify({ activeCategory: uiState.activeCategory }));
-          renderFilters();
-          renderDeliveries();
+          uiState.activeMoodboardFilter = btn.dataset.filter || "Todas";
+          safeStorageSet(
+            STORAGE_KEY,
+            JSON.stringify({ activeMoodboardFilter: uiState.activeMoodboardFilter })
+          );
+          renderMoodboardFilters();
+          renderMoodboardGrid();
         });
       });
     }
 
-    function updateToggleAllButton(visibleItems) {
-      const label = document.getElementById("toggle-all-label");
-      if (!label) return;
-      const allExpanded =
-        visibleItems.length > 0 && visibleItems.every((item) => uiState.expandedIds.has(item.id));
-      label.textContent = allExpanded ? "Recolher todos" : "Expandir todos";
-    }
-
-    function renderDeliveries() {
-      const grid = document.getElementById("deliveries-grid");
-      const statusText = document.getElementById("filter-status-text");
+    function renderMoodboardGrid() {
+      const grid = document.getElementById("moodboard-grid");
+      const empty = document.getElementById("moodboard-empty");
+      const status = document.getElementById("moodboard-count-status");
       if (!grid) return;
 
-      const filtered =
-        uiState.activeCategory === "Todas"
-          ? RELATORIO_DATA.entregas
-          : RELATORIO_DATA.entregas.filter((item) => item.categoria === uiState.activeCategory);
+      uiState.visiblePieces = getOrderedPieces(uiState.activeMoodboardFilter);
 
-      if (statusText) {
-        const plural = filtered.length === 1 ? "entrega exibida" : "entregas exibidas";
-        const filtroLabel =
-          uiState.activeCategory === "Todas"
-            ? "em todas as categorias"
-            : `na categoria "${uiState.activeCategory}"`;
-        statusText.textContent = `${filtered.length} ${plural} ${filtroLabel}.`;
+      if (status) {
+        const count = uiState.visiblePieces.length;
+        const label = count === 1 ? "peça exibida" : "peças exibidas";
+        const filtro =
+          uiState.activeMoodboardFilter === "Todas"
+            ? "no moodboard completo"
+            : `em "${uiState.activeMoodboardFilter}"`;
+        status.textContent = `${count} ${label} ${filtro}.`;
       }
 
-      updateToggleAllButton(filtered);
+      if (uiState.visiblePieces.length === 0) {
+        grid.innerHTML = "";
+        if (empty) empty.classList.remove("hidden");
+        refreshIcons();
+        return;
+      }
 
-      grid.innerHTML = filtered
-        .map((item, idx) => {
-          const isExpanded = uiState.expandedIds.has(item.id);
-          const panelId = `panel-${item.id}`;
+      if (empty) empty.classList.add("hidden");
+
+      grid.innerHTML = uiState.visiblePieces
+        .map((piece, idx) => {
+          const isVideo = piece.tipo === "video";
+          const thumbSrc = isVideo ? piece.poster || "" : piece.arquivo;
 
           return `
-            <article
-              class="delivery-card print-card card-enter rounded-2xl border border-brand-secondary/20 bg-brand-surface shadow-card transition-all duration-200 hover:border-brand-primary/45 ${
-                isExpanded ? "is-expanded border-brand-primary/40" : ""
-              }"
-              style="animation-delay: ${idx * 45}ms;"
-              data-card-id="${escapeHtml(item.id)}"
+          <figure
+            class="moodboard-item animate-rise group rounded-[24px] border border-brand-sage/25 bg-white p-2.5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary/45 hover:shadow-editorial"
+            style="animation-delay: ${Math.min(idx, 8) * 40}ms;"
+          >
+            <button
+              type="button"
+              class="moodboard-open-btn relative block w-full overflow-hidden rounded-[18px] bg-brand-ink text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              data-index="${idx}"
+              aria-label="${isVideo ? "Assistir" : "Abrir"} ${escapeHtml(piece.titulo)} em tela cheia"
             >
-              <button
-                type="button"
-                class="delivery-toggle flex w-full flex-col gap-3.5 p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary"
-                aria-expanded="${isExpanded ? "true" : "false"}"
-                aria-controls="${escapeHtml(panelId)}"
-              >
-                <div class="flex w-full items-start justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary">
-                      <i data-lucide="${escapeHtml(item.icone)}" class="h-5 w-5"></i>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="rounded-full border border-brand-secondary/25 bg-brand-bg/70 px-2.5 py-0.5 text-[11px] font-semibold text-brand-secondary">
-                        ${escapeHtml(item.categoria)}
-                      </span>
-                      <span class="inline-flex items-center gap-1 rounded-full bg-brand-primary/15 px-2.5 py-0.5 text-[11px] font-semibold text-brand-primary">
-                        <i data-lucide="check-circle-2" class="h-3 w-3"></i>
-                        ${escapeHtml(item.quantidade)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <span
-                    class="accordion-chevron no-print mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-secondary/20 bg-brand-bg/60 text-brand-secondary"
-                    aria-hidden="true"
-                  >
-                    <i data-lucide="chevron-down" class="h-4 w-4"></i>
+              <img
+                src="${escapeHtml(encodeURI(thumbSrc))}"
+                alt="${escapeHtml(piece.titulo)}"
+                loading="lazy"
+                class="block h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              ${
+                isVideo
+                  ? `
+                <span class="pointer-events-none absolute inset-0 flex items-center justify-center bg-brand-ink/25 transition-colors group-hover:bg-brand-ink/35">
+                  <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-brand-ink shadow-xl ring-4 ring-brand-primary/35 transition-transform duration-200 group-hover:scale-110">
+                    <i data-lucide="play" class="ml-0.5 h-6 w-6 fill-brand-primary text-brand-primary"></i>
                   </span>
-                </div>
+                </span>
+                <span class="no-print pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full bg-brand-ink/90 px-3 py-1.5 text-[11px] font-bold text-white shadow-md backdrop-blur-sm">
+                  <i data-lucide="clapperboard" class="h-3.5 w-3.5 text-brand-primary"></i>
+                  Assistir Reels
+                </span>
+              `
+                  : `
+                <span
+                  class="no-print pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-brand-ink/45 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                >
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-brand-ink shadow-md">
+                    <i data-lucide="zoom-in" class="h-3.5 w-3.5 text-brand-primary"></i>
+                    Ampliar
+                  </span>
+                </span>
+              `
+              }
+            </button>
 
-                <div>
-                  <h3 class="text-base font-bold leading-snug text-white sm:text-lg">
-                    ${escapeHtml(item.titulo)}
-                  </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
-                    ${escapeHtml(item.resumo)}
-                  </p>
-                </div>
-
-                <div class="no-print flex items-center gap-1.5 text-xs font-semibold text-brand-primary">
-                  <span class="toggle-hint">${isExpanded ? "Ocultar detalhes" : "Ver detalhes da entrega"}</span>
-                </div>
-              </button>
-
-              <!-- Conteúdo Expansível -->
-              <div
-                id="${escapeHtml(panelId)}"
-                class="accordion-content ${isExpanded ? "is-open" : ""}"
-              >
-                <div class="accordion-inner">
-                  <div class="border-t border-brand-secondary/15 px-5 pb-5 pt-4">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-secondary">
-                      O que foi executado
-                    </p>
-                    <ul class="mt-2.5 space-y-2">
-                      ${item.detalhes
-                        .map(
-                          (detalhe) => `
-                          <li class="flex items-start gap-2.5 text-sm leading-relaxed text-white/90">
-                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary"></span>
-                            <span>${escapeHtml(detalhe)}</span>
-                          </li>
-                        `
-                        )
-                        .join("")}
-                    </ul>
-
-                    <div class="mt-4 rounded-xl border border-brand-primary/20 bg-brand-bg/60 p-3.5">
-                      <p class="text-[11px] font-semibold uppercase tracking-[0.1em] text-brand-primary">
-                        Resultado Prático
-                      </p>
-                      <p class="mt-1 text-xs leading-relaxed text-brand-secondary sm:text-sm">
-                        ${escapeHtml(item.impacto)}
-                      </p>
-                    </div>
-                  </div>
-                </div>
+            <figcaption class="flex items-center justify-between gap-2 px-2 pb-1 pt-3">
+              <div class="min-w-0">
+                <p class="truncate text-xs font-bold text-brand-ink sm:text-sm">
+                  ${escapeHtml(piece.titulo)}
+                </p>
+                <p class="text-[11px] font-medium text-brand-inkSoft">
+                  ${escapeHtml(piece.categoria)}
+                </p>
               </div>
-            </article>
-          `;
+              <span class="shrink-0 rounded-full bg-brand-bg px-2.5 py-1 text-[10px] font-bold tracking-wide text-brand-primaryDark">
+                ${escapeHtml(piece.proporcao || "4:5")}
+              </span>
+            </figcaption>
+          </figure>
+        `;
         })
         .join("");
 
-      // Eventos de expansão por card
-      grid.querySelectorAll(".delivery-toggle").forEach((btn) => {
+      grid.querySelectorAll(".moodboard-open-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const card = btn.closest(".delivery-card");
-          if (!card) return;
-          const id = card.dataset.cardId;
-          const panel = card.querySelector(".accordion-content");
-          const hint = card.querySelector(".toggle-hint");
-
-          const willExpand = !uiState.expandedIds.has(id);
-          if (willExpand) {
-            uiState.expandedIds.add(id);
-          } else {
-            uiState.expandedIds.delete(id);
-          }
-
-          card.classList.toggle("is-expanded", willExpand);
-          card.classList.toggle("border-brand-primary/40", willExpand);
-          btn.setAttribute("aria-expanded", willExpand ? "true" : "false");
-          if (panel) panel.classList.toggle("is-open", willExpand);
-          if (hint) hint.textContent = willExpand ? "Ocultar detalhes" : "Ver detalhes da entrega";
-
-          const currentVisible =
-            uiState.activeCategory === "Todas"
-              ? RELATORIO_DATA.entregas
-              : RELATORIO_DATA.entregas.filter((item) => item.categoria === uiState.activeCategory);
-          updateToggleAllButton(currentVisible);
+          const idx = Number(btn.dataset.index) || 0;
+          openLightbox(uiState.visiblePieces, idx);
         });
       });
 
-      refreshLucideIcons();
+      refreshIcons();
     }
 
-    // ======================================================================
-    // 4. LINHA DO TEMPO & DESTAQUES DE NOVEMBRO
-    // ======================================================================
-    function renderTimelineAndHighlights() {
-      const timelineList = document.getElementById("timeline-list");
-      if (timelineList) {
-        timelineList.innerHTML = RELATORIO_DATA.linhaDoTempo
-          .map(
-            (step, index) => `
-            <li class="relative flex gap-4 lg:flex-col lg:gap-3">
-              <!-- Linha conectora vertical no mobile -->
-              ${
-                index < RELATORIO_DATA.linhaDoTempo.length - 1
-                  ? `<span class="pointer-events-none absolute left-5 top-11 bottom-[-20px] w-0.5 bg-brand-primary/30 lg:hidden" aria-hidden="true"></span>`
-                  : ""
-              }
-              <div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-brand-primary bg-brand-bg text-xs font-extrabold text-brand-primary shadow-sm">
-                ${escapeHtml(step.etapa)}
-              </div>
+    // Lightbox State & Controls
+    let activeLightboxList = [];
 
-              <div class="flex-1 rounded-2xl border border-brand-secondary/15 bg-brand-bg/50 p-4">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-brand-primary">
-                  ${escapeHtml(step.data)}
-                </span>
-                <h4 class="mt-1 text-sm font-bold text-white">
-                  ${escapeHtml(step.titulo)}
-                </h4>
-                <p class="mt-1.5 text-xs leading-relaxed text-brand-secondary">
-                  ${escapeHtml(step.descricao)}
-                </p>
-              </div>
-            </li>
-          `
-          )
-          .join("");
-      }
-
-      const highlightsGrid = document.getElementById("highlights-grid");
-      if (highlightsGrid) {
-        highlightsGrid.classList.remove("md:grid-cols-2", "md:grid-cols-3");
-        highlightsGrid.classList.add(
-          RELATORIO_DATA.destaques.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-        );
-        highlightsGrid.innerHTML = RELATORIO_DATA.destaques
-          .map(
-            (item) => `
-            <div class="rounded-2xl border border-brand-secondary/15 bg-brand-bg/55 p-4 transition-colors hover:border-brand-primary/35">
-              <div class="flex items-center gap-2.5">
-                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-primary/15 text-brand-primary">
-                  <i data-lucide="${escapeHtml(item.icone)}" class="h-4 w-4"></i>
-                </div>
-                <h4 class="text-sm font-bold text-white">${escapeHtml(item.titulo)}</h4>
-              </div>
-              <p class="mt-2.5 text-xs leading-relaxed text-brand-secondary sm:text-sm">
-                ${escapeHtml(item.descricao)}
-              </p>
-            </div>
-          `
-          )
-          .join("");
+    function stopLightboxVideo() {
+      const video = document.getElementById("lightbox-video");
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
       }
     }
 
-    // ======================================================================
-    // 5. PRÓXIMOS PASSOS (DEZEMBRO)
-    // ======================================================================
-    function renderNextSteps() {
-      const grid = document.getElementById("next-steps-grid");
-      if (!grid) return;
+    function renderLightboxFrame() {
+      const piece = activeLightboxList[uiState.lightboxIndex];
+      if (!piece) return;
 
-      grid.innerHTML = RELATORIO_DATA.proximosPassos.itens
-        .map(
-          (step) => `
-          <article class="print-card flex flex-col justify-between rounded-2xl border border-brand-secondary/20 bg-brand-surface p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/45">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary">
-                  <i data-lucide="${escapeHtml(step.icone)}" class="h-5 w-5"></i>
-                </div>
-                <span class="text-xs font-extrabold tracking-widest text-brand-secondary/60">
-                  PASSO ${escapeHtml(step.numero)}
-                </span>
-              </div>
-              <h3 class="mt-4 text-base font-bold text-white">
-                ${escapeHtml(step.titulo)}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-brand-secondary">
-                ${escapeHtml(step.descricao)}
-              </p>
-            </div>
-            <div class="mt-4 h-1 w-12 rounded-full bg-brand-primary/70"></div>
-          </article>
-        `
-        )
-        .join("");
-    }
+      const img = document.getElementById("lightbox-img");
+      const video = document.getElementById("lightbox-video");
+      const title = document.getElementById("lightbox-title");
+      const meta = document.getElementById("lightbox-meta");
+      const counter = document.getElementById("lightbox-counter");
 
-    // ======================================================================
-    // INICIALIZAÇÃO E EVENTOS GLOBAIS
-    // ======================================================================
-    function refreshLucideIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === "function") {
-        window.lucide.createIcons();
-      }
-    }
+      const isVideo = piece.tipo === "video";
 
-    function bindGlobalActions() {
-      const printTop = document.getElementById("btn-print-top");
-      const printBottom = document.getElementById("btn-print-bottom");
-      const handlePrint = () => window.print();
-
-      if (printTop) printTop.addEventListener("click", handlePrint);
-      if (printBottom) printBottom.addEventListener("click", handlePrint);
-
-      const toggleAllBtn = document.getElementById("btn-toggle-all");
-      if (toggleAllBtn) {
-        toggleAllBtn.addEventListener("click", () => {
-          const visible =
-            uiState.activeCategory === "Todas"
-              ? RELATORIO_DATA.entregas
-              : RELATORIO_DATA.entregas.filter((item) => item.categoria === uiState.activeCategory);
-
-          const allExpanded =
-            visible.length > 0 && visible.every((item) => uiState.expandedIds.has(item.id));
-
-          visible.forEach((item) => {
-            if (allExpanded) {
-              uiState.expandedIds.delete(item.id);
-            } else {
-              uiState.expandedIds.add(item.id);
-            }
-          });
-
-          renderDeliveries();
-        });
-      }
-    }
-
-    function initApp() {
-      // Restaura último filtro salvo apenas se válido (com proteção try/catch)
-      const savedRaw = safeStorageGet(STORAGE_KEY);
-      if (savedRaw) {
-        try {
-          const parsed = JSON.parse(savedRaw);
-          if (parsed && RELATORIO_DATA.categoriasFiltro.includes(parsed.activeCategory)) {
-            uiState.activeCategory = parsed.activeCategory;
-          }
-        } catch (err) {
-          // Ignora JSON inválido
+      if (isVideo) {
+        if (img) img.classList.add("hidden");
+        if (video) {
+          video.classList.remove("hidden");
+          if (piece.poster) video.poster = encodeURI(piece.poster);
+          video.src = encodeURI(piece.arquivo);
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        }
+      } else {
+        stopLightboxVideo();
+        if (video) video.classList.add("hidden");
+        if (img) {
+          img.classList.remove("hidden");
+          img.src = encodeURI(piece.arquivo);
+          img.alt = piece.titulo;
         }
       }
 
-      hydrateStaticSections();
-      renderKpis();
-      renderFilters();
+      if (title) title.textContent = piece.titulo;
+      if (meta) meta.textContent = `${piece.categoria.toUpperCase()} • ${piece.proporcao || ""}`;
+      if (counter) counter.textContent = `${uiState.lightboxIndex + 1} de ${activeLightboxList.length}`;
+    }
+
+    function openLightbox(list, index) {
+      if (!list || !list.length) return;
+      activeLightboxList = list;
+      uiState.lightboxIndex = Math.max(0, Math.min(index, list.length - 1));
+      uiState.lightboxOpen = true;
+
+      const modal = document.getElementById("lightbox-modal");
+      if (modal) {
+        modal.classList.remove("hidden", "pointer-events-none");
+        modal.classList.add("flex");
+      }
+      document.body.style.overflow = "hidden";
+      renderLightboxFrame();
+      refreshIcons();
+    }
+
+    function closeLightbox() {
+      stopLightboxVideo();
+      uiState.lightboxOpen = false;
+      const modal = document.getElementById("lightbox-modal");
+      if (modal) {
+        modal.classList.add("hidden", "pointer-events-none");
+        modal.classList.remove("flex");
+      }
+      document.body.style.overflow = "";
+    }
+
+    function stepLightbox(delta) {
+      if (!activeLightboxList.length) return;
+      uiState.lightboxIndex =
+        (uiState.lightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+      renderLightboxFrame();
+    }
+
+    // ======================================================================
+    // 5. DESTAQUES SPLIT & 4 PILARES + 6. BANNER DEZEMBRO
+    // ======================================================================
+    function renderHighlightsAndDecember() {
+      const notesEl = document.getElementById("highlight-notes");
+      if (notesEl) {
+        notesEl.innerHTML = RELATORIO_DATA.destaques.notas
+          .map(
+            (n) => `
+            <div class="rounded-2xl border border-brand-sage/25 bg-brand-bg/70 p-4">
+              <h3 class="text-xs font-extrabold text-brand-ink sm:text-sm">${escapeHtml(n.titulo)}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-brand-inkSoft">${escapeHtml(n.texto)}</p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const pillarsEl = document.getElementById("pillars-row");
+      if (pillarsEl) {
+        pillarsEl.innerHTML = RELATORIO_DATA.destaques.pilares
+          .map(
+            (p) => `
+            <div class="flex flex-col items-center text-center">
+              <div class="flex h-14 w-14 items-center justify-center rounded-full border border-brand-sage/35 bg-brand-bg text-brand-primary shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:border-brand-primary">
+                <i data-lucide="${escapeHtml(p.icone)}" class="h-5 w-5"></i>
+              </div>
+              <span class="mt-2.5 text-xs font-bold leading-snug text-brand-ink">
+                ${escapeHtml(p.titulo)}
+              </span>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const decEl = document.getElementById("december-cards");
+      if (decEl) {
+        decEl.innerHTML = RELATORIO_DATA.proximosPassos.itens
+          .map(
+            (item, idx) => `
+            <div class="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary/20 text-brand-primary">
+                <i data-lucide="${escapeHtml(item.icone)}" class="h-5 w-5"></i>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-sage">
+                  Foco 0${idx + 1}
+                </p>
+                <h3 class="mt-0.5 text-sm font-bold text-white">${escapeHtml(item.titulo)}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-white/75">${escapeHtml(item.texto)}</p>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
+    // ======================================================================
+    // EVENTOS GLOBAIS E INICIALIZAÇÃO
+    // ======================================================================
+    function bindGlobalEvents() {
+      const printNav = document.getElementById("btn-print-nav");
+      const printCta = document.getElementById("btn-print-cta");
+      const triggerPrint = () => window.print();
+      if (printNav) printNav.addEventListener("click", triggerPrint);
+      if (printCta) printCta.addEventListener("click", triggerPrint);
+
+      // Abrir peças em destaque do Hero e da seção Split no Lightbox
+      const heroBtn = document.getElementById("hero-featured-btn");
+      const heroImg = document.getElementById("hero-featured-img");
+      if (heroBtn && heroImg) {
+        heroBtn.addEventListener("click", () => {
+          const ordered = getOrderedPieces("Todas");
+          const idx = Math.max(0, ordered.findIndex((p) => p.id === heroImg.dataset.pieceId));
+          openLightbox(ordered, idx);
+        });
+      }
+
+      const hlBtn = document.getElementById("highlight-visual-btn");
+      const hlImg = document.getElementById("highlight-visual-img");
+      if (hlBtn && hlImg) {
+        hlBtn.addEventListener("click", () => {
+          const ordered = getOrderedPieces("Todas");
+          const idx = Math.max(0, ordered.findIndex((p) => p.id === hlImg.dataset.pieceId));
+          openLightbox(ordered, idx);
+        });
+      }
+
+      // Controles do Lightbox
+      const lbClose = document.getElementById("lightbox-close");
+      const lbPrev = document.getElementById("lightbox-prev");
+      const lbNext = document.getElementById("lightbox-next");
+      const lbModal = document.getElementById("lightbox-modal");
+
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbPrev) lbPrev.addEventListener("click", () => stepLightbox(-1));
+      if (lbNext) lbNext.addEventListener("click", () => stepLightbox(1));
+
+      if (lbModal) {
+        lbModal.addEventListener("click", (e) => {
+          if (e.target === lbModal) closeLightbox();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (!uiState.lightboxOpen) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
+      });
+    }
+
+    function init() {
+      const saved = safeStorageGet(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && getAvailableCategories().includes(parsed.activeMoodboardFilter)) {
+            uiState.activeMoodboardFilter = parsed.activeMoodboardFilter;
+          }
+        } catch (err) {
+          // Ignora JSON corrompido
+        }
+      }
+
+      hydrateBaseContent();
+      renderMetricsBar();
       renderDeliveries();
-      renderTimelineAndHighlights();
-      renderNextSteps();
-      bindGlobalActions();
-      refreshLucideIcons();
-      animateKpiCounters();
+      renderMoodboardFilters();
+      renderMoodboardGrid();
+      renderHighlightsAndDecember();
+      bindGlobalEvents();
+      refreshIcons();
+      animateCounters();
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
+      document.addEventListener("DOMContentLoaded", init);
     } else {
-      initApp();
+      init();
     }
   </script>
 </body>
