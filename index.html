@@ -239,6 +239,20 @@
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
+
+      .print-table-desktop {
+        display: block !important;
+      }
+
+      .print-cards-mobile {
+        display: none !important;
+      }
+
+      .comparativo-summary-print {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 10px !important;
+      }
     }
   </style>
 </head>
@@ -287,6 +301,9 @@
         <a href="#moodboard" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
           Moodboard
         </a>
+        <a href="#comparativo" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
+          Fechamento
+        </a>
         <a href="#proximos-passos" class="rounded-full px-3.5 py-1.5 text-xs font-semibold text-brand-inkSoft transition-colors hover:bg-brand-bg hover:text-brand-ink">
           Próximos Passos
         </a>
@@ -307,10 +324,11 @@
     </div>
 
     <!-- Links rápidos compactos no mobile -->
-    <div class="no-print no-scrollbar flex items-center justify-between gap-1.5 overflow-x-auto border-t border-brand-sage/15 px-3 py-2 md:hidden">
+    <div class="no-print no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-brand-sage/15 px-3 py-2 md:hidden">
       <a href="#resumo" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Resumo</a>
       <a href="#entregas" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Entregas</a>
       <a href="#moodboard" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Moodboard</a>
+      <a href="#comparativo" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Fechamento</a>
       <a href="#proximos-passos" class="shrink-0 whitespace-nowrap rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-sage/25">Próximos Passos</a>
     </div>
   </header>
@@ -577,6 +595,66 @@
             <!-- Renderizado via RELATORIO_DATA.pilares -->
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5B. COMPARATIVO: PLANO COMBINADO VS. ENTREGAS (FECHAMENTO)
+         ============================================================ -->
+    <section id="comparativo" aria-labelledby="sec-comparativo-title" class="print-avoid-break mt-20 scroll-mt-24 sm:mt-24">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-primaryDark">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-primary"></span>
+          <span id="comp-eyebrow">TRANSPARÊNCIA & FECHAMENTO • NOVEMBRO 2026</span>
+        </p>
+        <h2 id="sec-comparativo-title" class="mt-2.5 text-3xl font-extrabold tracking-tight text-brand-ink sm:text-4xl">
+          Plano Combinado vs. <span class="text-brand-primary">Entregas Realizadas</span>
+        </h2>
+        <p id="comp-subtitle" class="mt-3 text-sm leading-relaxed text-brand-inkSoft sm:text-base">
+          Fechamento proporcional transparente considerando exclusivamente os itens entregues entre 13/11 e 30/11 em relação ao escopo do plano mensal contratado.
+        </p>
+      </div>
+
+      <!-- 3 Cards Executivos de Resumo Financeiro -->
+      <div id="comparativo-summary-cards" class="comparativo-summary-print mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <!-- Renderizado dinamicamente via RELATORIO_DATA.comparativoFinanceiro -->
+      </div>
+
+      <!-- Tabela Comparativa Completa (Desktop + Print) -->
+      <div class="print-table-desktop mt-6 hidden overflow-hidden rounded-[28px] border border-brand-sage/25 bg-white shadow-editorial md:block">
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b border-brand-sage/25 bg-brand-bg/75 text-[11px] font-bold uppercase tracking-[0.12em] text-brand-inkSoft">
+                <th scope="col" class="px-6 py-4">Item do Plano Mensal</th>
+                <th scope="col" class="px-4 py-4 text-center">Qtd. no Plano</th>
+                <th scope="col" class="px-4 py-4 text-right">Valor Unitário</th>
+                <th scope="col" class="px-4 py-4 text-right">Fechamento do Plano</th>
+                <th scope="col" class="px-4 py-4 text-center" id="comp-col-entregue">Qtd. Entregue (Dia 13–30)</th>
+                <th scope="col" class="px-6 py-4 text-right">Valor a Cobrar</th>
+              </tr>
+            </thead>
+            <tbody id="comparativo-table-body" class="divide-y divide-brand-sage/20 text-sm">
+              <!-- Renderizado dinamicamente -->
+            </tbody>
+            <tfoot id="comparativo-table-foot">
+              <!-- Renderizado dinamicamente -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cartões Empilhados (Mobile) -->
+      <div id="comparativo-mobile-list" class="print-cards-mobile mt-6 space-y-3.5 md:hidden">
+        <!-- Renderizado dinamicamente -->
+      </div>
+
+      <!-- Nota de transparência -->
+      <div class="mt-4 flex items-start gap-2.5 rounded-2xl border border-brand-sage/25 bg-white/75 px-4 py-3 text-xs leading-relaxed text-brand-inkSoft">
+        <i data-lucide="shield-check" class="mt-0.5 h-4 w-4 shrink-0 text-brand-primary"></i>
+        <p id="comp-footnote">
+          Cobrança proporcional ao primeiro ciclo de implantação: os 8 posts de Feed não produzidos em novembro não entram na fatura, enquanto as 2 artes extras de Story entregues foram contabilizadas pelo mesmo valor unitário do plano.
+        </p>
       </div>
     </section>
 
@@ -874,6 +952,63 @@
           { icone: "repeat", titulo: "Constância Diária" },
           { icone: "images", titulo: "Banco de Imagens" },
           { icone: "trending-up", titulo: "Foco em Vendas" },
+        ],
+      },
+
+      // Comparativo Financeiro: Plano Mensal Combinado vs. Entregas do Período
+      comparativoFinanceiro: {
+        eyebrow: "TRANSPARÊNCIA & FECHAMENTO • NOVEMBRO 2026",
+        subtitulo:
+          "Comparativo direto entre o plano mensal contratado (R$ 2.500,00) e o volume efetivamente entregue no período parcial de implantação (13/11 a 30/11), garantindo cobrança justa e proporcional.",
+        colunaEntregue: "Qtd. Entregue (13–30/11)",
+        percentualEscopo: "62,8%",
+        percentualNumero: 62.8,
+        totalPlano: 2500,
+        totalCobrar: 1570,
+        resumoPlanoTexto: "30 Stories • 8 Feed • 4 Reels • 1 Visita",
+        notaTransparencia:
+          "Fechamento proporcional ao ciclo de implantação: os 8 posts de Feed não executados neste período foram integralmente abatidos (R$ 0,00), resultando em R$ 930,00 de redução sobre o valor cheio do plano mensal.",
+        itens: [
+          {
+            item: "Artes para Story",
+            especificacao: "Sequências estratégicas de vitrine, ofertas e movimentação diária",
+            qtdPlano: "30 un.",
+            valorUnitario: 35,
+            fechamentoPlano: 1050,
+            qtdEntregue: "32 un.",
+            badgeExtra: "+2 extras",
+            valorCobrar: 1120,
+          },
+          {
+            item: "Posts para Feed",
+            especificacao: "Peças estáticas para feed (Designer / Fotos)",
+            qtdPlano: "8 un.",
+            valorUnitario: 50,
+            fechamentoPlano: 400,
+            qtdEntregue: "0 un.",
+            badgeExtra: null,
+            valorCobrar: 0,
+          },
+          {
+            item: "Vídeos (Reels / Feed)",
+            especificacao: "Captação profissional (câmera, microfone, iluminação e etc.)",
+            qtdPlano: "4 un.",
+            valorUnitario: 200,
+            fechamentoPlano: 800,
+            qtdEntregue: "1 un.",
+            badgeExtra: null,
+            valorCobrar: 200,
+          },
+          {
+            item: "Visita Mensal / Fotos Loja",
+            especificacao: "Direção criativa presencial e sessão fotográfica em loja",
+            qtdPlano: "1 visita",
+            valorUnitario: 250,
+            fechamentoPlano: 250,
+            qtdEntregue: "1 visita",
+            badgeExtra: null,
+            valorCobrar: 250,
+          },
         ],
       },
 
@@ -1507,6 +1642,233 @@
     }
 
     // ======================================================================
+    // 5B. COMPARATIVO FINANCEIRO (PLANO COMBINADO VS. ENTREGUE)
+    // ======================================================================
+    function formatBRL(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+      });
+    }
+
+    function renderComparative() {
+      const comp = RELATORIO_DATA.comparativoFinanceiro;
+      if (!comp) return;
+
+      const eyebrow = document.getElementById("comp-eyebrow");
+      const subtitle = document.getElementById("comp-subtitle");
+      const colEntregue = document.getElementById("comp-col-entregue");
+      const footnote = document.getElementById("comp-footnote");
+
+      if (eyebrow) eyebrow.textContent = comp.eyebrow;
+      if (subtitle) subtitle.textContent = comp.subtitulo;
+      if (colEntregue) colEntregue.textContent = comp.colunaEntregue;
+      if (footnote) footnote.textContent = comp.notaTransparencia;
+
+      const diferenca = Math.max(0, Number(comp.totalPlano) - Number(comp.totalCobrar));
+
+      // 3 Cards de Resumo Executivo
+      const summaryEl = document.getElementById("comparativo-summary-cards");
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="rounded-[24px] border border-brand-sage/25 bg-white p-5 shadow-editorial">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-inkSoft">Plano Mensal Combinado</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-bg text-brand-ink">
+                <i data-lucide="file-text" class="h-4 w-4"></i>
+              </span>
+            </div>
+            <p class="tabular-nums mt-3 text-2xl font-extrabold tracking-tight text-brand-ink sm:text-3xl">
+              ${escapeHtml(formatBRL(comp.totalPlano))}
+            </p>
+            <p class="mt-1.5 text-xs font-medium text-brand-inkSoft">
+              ${escapeHtml(comp.resumoPlanoTexto)}
+            </p>
+          </div>
+
+          <div class="rounded-[24px] border border-brand-sage/25 bg-white p-5 shadow-editorial">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-inkSoft">Escopo Executado</span>
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-primary/15 text-brand-primary">
+                <i data-lucide="pie-chart" class="h-4 w-4"></i>
+              </span>
+            </div>
+            <p class="tabular-nums mt-3 text-2xl font-extrabold tracking-tight text-brand-primary sm:text-3xl">
+              ${escapeHtml(comp.percentualEscopo)}
+            </p>
+            <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-brand-bg">
+              <div
+                class="h-full rounded-full bg-brand-primary"
+                style="width: ${Math.min(100, Math.max(0, Number(comp.percentualNumero) || 0))}%;"
+              ></div>
+            </div>
+            <p class="mt-1.5 text-xs font-medium text-brand-inkSoft">
+              Proporcional ao período de 18 dias
+            </p>
+          </div>
+
+          <div class="rounded-[24px] bg-brand-ink p-5 text-white shadow-editorial">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-sage">Valor a Cobrar (Nov)</span>
+              <span class="inline-flex items-center rounded-full bg-brand-primary/20 px-2.5 py-0.5 text-[10px] font-bold text-brand-primary">
+                Proporcional
+              </span>
+            </div>
+            <p class="tabular-nums mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              ${escapeHtml(formatBRL(comp.totalCobrar))}
+            </p>
+            <p class="mt-1.5 text-xs font-medium text-brand-sage">
+              ${escapeHtml(formatBRL(diferenca))} abaixo do plano cheio
+            </p>
+          </div>
+        `;
+      }
+
+      // Tabela Desktop
+      const tbody = document.getElementById("comparativo-table-body");
+      if (tbody) {
+        tbody.innerHTML = comp.itens
+          .map((row) => {
+            const zeroDelivered = Number(row.valorCobrar) === 0;
+            return `
+              <tr class="transition-colors hover:bg-brand-bg/45">
+                <td class="px-6 py-4">
+                  <p class="font-bold text-brand-ink">${escapeHtml(row.item)}</p>
+                  <p class="mt-0.5 text-xs text-brand-inkSoft">${escapeHtml(row.especificacao)}</p>
+                </td>
+                <td class="tabular-nums whitespace-nowrap px-4 py-4 text-center font-semibold text-brand-inkSoft">
+                  ${escapeHtml(row.qtdPlano)}
+                </td>
+                <td class="tabular-nums whitespace-nowrap px-4 py-4 text-right font-medium text-brand-inkSoft">
+                  ${escapeHtml(formatBRL(row.valorUnitario))}
+                </td>
+                <td class="tabular-nums whitespace-nowrap px-4 py-4 text-right font-semibold text-brand-ink">
+                  ${escapeHtml(formatBRL(row.fechamentoPlano))}
+                </td>
+                <td class="whitespace-nowrap px-4 py-4 text-center">
+                  <div class="inline-flex flex-wrap items-center justify-center gap-1.5">
+                    <span class="tabular-nums font-bold ${zeroDelivered ? "text-brand-inkSoft/70" : "text-brand-ink"}">
+                      ${escapeHtml(row.qtdEntregue)}
+                    </span>
+                    ${
+                      row.badgeExtra
+                        ? `<span class="rounded-full bg-brand-primary/15 px-2 py-0.5 text-[10px] font-extrabold text-brand-primaryDark">${escapeHtml(row.badgeExtra)}</span>`
+                        : ""
+                    }
+                  </div>
+                </td>
+                <td class="tabular-nums whitespace-nowrap px-6 py-4 text-right text-base font-extrabold ${
+                  zeroDelivered ? "text-brand-inkSoft/65" : "text-brand-ink"
+                }">
+                  ${escapeHtml(formatBRL(row.valorCobrar))}
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      const tfoot = document.getElementById("comparativo-table-foot");
+      if (tfoot) {
+        tfoot.innerHTML = `
+          <tr class="bg-brand-ink text-white">
+            <td class="px-6 py-4 text-sm font-extrabold uppercase tracking-[0.08em]">TOTAL</td>
+            <td class="px-4 py-4 text-center text-white/50">—</td>
+            <td class="px-4 py-4 text-right text-white/50">—</td>
+            <td class="tabular-nums whitespace-nowrap px-4 py-4 text-right text-sm font-bold text-brand-sage">
+              ${escapeHtml(formatBRL(comp.totalPlano))}
+            </td>
+            <td class="whitespace-nowrap px-4 py-4 text-center">
+              <span class="inline-flex items-center rounded-full bg-brand-primary px-3 py-1 text-xs font-extrabold text-brand-ink">
+                ${escapeHtml(comp.percentualEscopo)} do escopo
+              </span>
+            </td>
+            <td class="tabular-nums whitespace-nowrap px-6 py-4 text-right text-lg font-extrabold text-brand-primary">
+              ${escapeHtml(formatBRL(comp.totalCobrar))}
+            </td>
+          </tr>
+        `;
+      }
+
+      // Cartões Empilhados Mobile
+      const mobileEl = document.getElementById("comparativo-mobile-list");
+      if (mobileEl) {
+        const itemCards = comp.itens
+          .map((row) => {
+            const zeroDelivered = Number(row.valorCobrar) === 0;
+            return `
+              <article class="rounded-[24px] border border-brand-sage/25 bg-white p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-brand-ink">${escapeHtml(row.item)}</h3>
+                    <p class="mt-0.5 text-xs text-brand-inkSoft">${escapeHtml(row.especificacao)}</p>
+                  </div>
+                  <span class="tabular-nums shrink-0 rounded-full bg-brand-bg px-2.5 py-1 text-xs font-extrabold ${
+                    zeroDelivered ? "text-brand-inkSoft/70" : "text-brand-primaryDark"
+                  }">
+                    ${escapeHtml(formatBRL(row.valorCobrar))}
+                  </span>
+                </div>
+
+                <div class="mt-3.5 grid grid-cols-2 gap-2.5 border-t border-brand-sage/20 pt-3 text-xs">
+                  <div class="rounded-xl bg-brand-bg/75 p-2.5">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-brand-inkSoft">No Plano</p>
+                    <p class="tabular-nums mt-0.5 font-bold text-brand-ink">
+                      ${escapeHtml(row.qtdPlano)} <span class="font-medium text-brand-inkSoft">(${escapeHtml(formatBRL(row.fechamentoPlano))})</span>
+                    </p>
+                    <p class="tabular-nums mt-0.5 text-[11px] text-brand-inkSoft">
+                      Unit.: ${escapeHtml(formatBRL(row.valorUnitario))}
+                    </p>
+                  </div>
+
+                  <div class="rounded-xl bg-brand-bg/75 p-2.5">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-brand-inkSoft">Entregue</p>
+                    <div class="mt-0.5 flex flex-wrap items-center gap-1">
+                      <span class="tabular-nums font-bold ${zeroDelivered ? "text-brand-inkSoft/70" : "text-brand-ink"}">
+                        ${escapeHtml(row.qtdEntregue)}
+                      </span>
+                      ${
+                        row.badgeExtra
+                          ? `<span class="rounded-full bg-brand-primary/15 px-1.5 py-0.5 text-[10px] font-extrabold text-brand-primaryDark">${escapeHtml(row.badgeExtra)}</span>`
+                          : ""
+                      }
+                    </div>
+                    <p class="tabular-nums mt-0.5 text-[11px] font-semibold text-brand-inkSoft">
+                      Cobrar: ${escapeHtml(formatBRL(row.valorCobrar))}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        const totalCard = `
+          <div class="rounded-[24px] bg-brand-ink p-5 text-white shadow-editorial">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-[0.12em] text-brand-sage">Fechamento Total</span>
+              <span class="rounded-full bg-brand-primary px-2.5 py-0.5 text-[11px] font-extrabold text-brand-ink">
+                ${escapeHtml(comp.percentualEscopo)} do escopo
+              </span>
+            </div>
+            <div class="mt-3.5 flex items-end justify-between gap-4 border-t border-white/10 pt-3.5">
+              <div>
+                <p class="text-[11px] text-white/70">Plano Mensal</p>
+                <p class="tabular-nums text-base font-bold text-brand-sage">${escapeHtml(formatBRL(comp.totalPlano))}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-white/70">Valor a Cobrar</p>
+                <p class="tabular-nums text-2xl font-extrabold text-brand-primary">${escapeHtml(formatBRL(comp.totalCobrar))}</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        mobileEl.innerHTML = itemCards + totalCard;
+      }
+    }
+
+    // ======================================================================
     // EVENTOS GLOBAIS E INICIALIZAÇÃO
     // ======================================================================
     function bindGlobalEvents() {
@@ -1580,6 +1942,7 @@
       renderMoodboardFilters();
       renderMoodboardGrid();
       renderHighlightsAndDecember();
+      renderComparative();
       bindGlobalEvents();
       refreshIcons();
       animateCounters();
